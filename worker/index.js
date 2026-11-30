@@ -18,6 +18,14 @@ const SEED_URL = "https://raw.githubusercontent.com/nawakonnakhonchai-wq/tmd-ear
 const K_HISTORY = "history";
 const K_LATEST = "latest";
 const K_STATUS = "status";
+const STATUS_HEARTBEAT_MS = 15 * 60 * 1000;
+
+// ส่วนของ status ที่มีความหมาย (ไม่นับเวลาที่เปลี่ยนทุกรอบ)
+function statusFingerprint(st) {
+  const { lastCheck, lastError, alerts, ...rest } = st;
+  const { at, ...a } = alerts || {};
+  return JSON.stringify([rest, a]);
+}
 
 // ---------- RSS → GeoJSON ----------
 const decode = s => s
@@ -111,7 +119,15 @@ async function loadHistory(env) {
 export async function runUpdate(env) {
   const now = new Date().toISOString();
   const status = JSON.parse((await env.EQ.get(K_STATUS)) || "{}");
+  const prevCheck = status.lastCheck;
+  const before0 = statusFingerprint(status);
   status.lastCheck = now;
+  // ลดการเขียน KV (โควตาฟรี 1,000 writes/วัน): เขียน status เฉพาะเมื่อเนื้อหาเปลี่ยน
+  // หรือครบรอบ heartbeat เพื่อให้ dashboard ยังเห็นว่าระบบทำงาน (dashboard ถือว่าเก่าเมื่อเกิน 20 นาที)
+  const saveStatus = async () => {
+    const due = !prevCheck || Date.now() - Date.parse(prevCheck) >= STATUS_HEARTBEAT_MS;
+    if (due || statusFingerprint(status) !== before0) await env.EQ.put(K_STATUS, JSON.stringify(status));
+  };
   try {
     const r = await fetch(env.RSS_URL || RSS_URL, {
       headers: { "User-Agent": "Mozilla/5.0 (compatible; EMCC-earthquake-monitor/1.0)", Accept: "application/rss+xml, application/xml, text/xml" },
@@ -146,13 +162,13 @@ export async function runUpdate(env) {
     status.newest = merged[0]?.properties.Time_TH || null;
     status.oldest = merged[merged.length - 1]?.properties.Time_TH || null;
     if (!status.lastChange) status.lastChange = now;
-    await env.EQ.put(K_STATUS, JSON.stringify(status));
+    await saveStatus();
     return { changed, count: merged.length };
   } catch (err) {
     status.ok = false;
     status.error = String(err.message || err);
     status.lastError = now;
-    await env.EQ.put(K_STATUS, JSON.stringify(status));
+    await saveStatus();
     throw err;
   }
 }

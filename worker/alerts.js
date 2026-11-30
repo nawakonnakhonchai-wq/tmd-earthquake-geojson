@@ -188,8 +188,8 @@ export async function processAlerts(env, history, { send = true } = {}) {
 
   const token = env.LINE_ACCESS_TOKEN;
   if (!send || !token) {
-    st.lastNote = token ? "dry-run" : "ยังไม่ได้ตั้ง LINE_ACCESS_TOKEN";
-    await saveState(env, st);
+    const note = token ? "dry-run" : "ยังไม่ได้ตั้ง LINE_ACCESS_TOKEN";
+    if (st.lastNote !== note) { st.lastNote = note; await saveState(env, st); } // ไม่เขียน KV ซ้ำทุกรอบ
     return { sent: 0, pending: due.length, note: st.lastNote };
   }
 
