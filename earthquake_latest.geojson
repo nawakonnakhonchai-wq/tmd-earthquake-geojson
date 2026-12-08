@@ -6,17 +6,17 @@
             "geometry": {
                 "type": "Point",
                 "coordinates": [
-                    107.751,
-                    14.96
+                    96.039,
+                    24.047
                 ]
             },
             "properties": {
-                "Location": "ประเทศเวียดนาม (Vietnam)",
+                "Location": "ประเทศเมียนมา (Myanmar)",
                 "Magnitude": 3.4,
                 "Depth_km": 10.0,
-                "Time_UTC": "2026-12-03 19:34:47 UTC",
-                "Time_TH": "2026-12-04 02:34:47",
-                "Comments": "ทางทิศตะวันออกเฉียงใต้ของ อ. โขงเจียม จ.อุบลราชธานี ประมาณ 245 กม."
+                "Time_UTC": "2026-12-07 21:43:54 UTC",
+                "Time_TH": "2026-12-08 04:43:54",
+                "Comments": "ทางทิศตะวันตกเฉียงเหนือของ อ.ปางมะผ้า จ.แม่ฮ่องสอน ประมาณ 552 กม."
             }
         },
         {
@@ -24,17 +24,17 @@
             "geometry": {
                 "type": "Point",
                 "coordinates": [
-                    101.716,
-                    22.356
+                    97.877,
+                    20.117
                 ]
             },
             "properties": {
-                "Location": "พรมแดนประเทศลาว - ประเทศจีน (Laos - China Border Region)",
-                "Magnitude": 3.7,
+                "Location": "ประเทศเมียนมา (Myanmar)",
+                "Magnitude": 2.1,
                 "Depth_km": 10.0,
-                "Time_UTC": "2026-12-03 07:19:17 UTC",
-                "Time_TH": "2026-12-03 14:19:17",
-                "Comments": "ทางทิศตะวันออกเฉียงเหนือของ ต.ริมโขง อ.เชียงของ จ.เชียงราย ประมาณ 262 กม."
+                "Time_UTC": "2026-12-07 10:46:50 UTC",
+                "Time_TH": "2026-12-07 17:46:50",
+                "Comments": "ทางทิศตะวันตกเฉียงเหนือของ อ.ปางมะผ้า จ.แม่ฮ่องสอน ประมาณ 77 กม."
             }
         },
         {
@@ -42,71 +42,17 @@
             "geometry": {
                 "type": "Point",
                 "coordinates": [
-                    101.022,
-                    21.961
-                ]
-            },
-            "properties": {
-                "Location": "พรมแดนประเทศเมียนมา - ประเทศจีน (Myanmar - China Border Region)",
-                "Magnitude": 3.7,
-                "Depth_km": 10.0,
-                "Time_UTC": "2026-12-03 07:01:07 UTC",
-                "Time_TH": "2026-12-03 14:01:07",
-                "Comments": "ทางทิศตะวันออกเฉียงเหนือของ ต.ริมโขง อ.เชียงของ จ.เชียงราย ประมาณ 190 กม."
-            }
-        },
-        {
-            "type": "Feature",
-            "geometry": {
-                "type": "Point",
-                "coordinates": [
-                    101.04,
-                    22.047
-                ]
-            },
-            "properties": {
-                "Location": "พรมแดนประเทศเมียนมา - ประเทศจีน (Myanmar - China Border Region)",
-                "Magnitude": 3.3,
-                "Depth_km": 10.0,
-                "Time_UTC": "2026-12-03 06:39:07 UTC",
-                "Time_TH": "2026-12-03 13:39:07",
-                "Comments": "ทางทิศตะวันออกเฉียงเหนือของ ต.ริมโขง อ.เชียงของ จ.เชียงราย ประมาณ 199 กม."
-            }
-        },
-        {
-            "type": "Feature",
-            "geometry": {
-                "type": "Point",
-                "coordinates": [
-                    101.763,
-                    18.357
+                    101.068,
+                    19.983
                 ]
             },
             "properties": {
                 "Location": "ประเทศลาว (Laos)",
-                "Magnitude": 2.1,
-                "Depth_km": 5.0,
-                "Time_UTC": "2026-12-03 05:00:09 UTC",
-                "Time_TH": "2026-12-03 12:00:09",
-                "Comments": "ทางทิศตะวันออกเฉียงเหนือของ อ.เชียงคาน จ.เลย ประมาณ 52 กม."
-            }
-        },
-        {
-            "type": "Feature",
-            "geometry": {
-                "type": "Point",
-                "coordinates": [
-                    99.991,
-                    21.144
-                ]
-            },
-            "properties": {
-                "Location": "ประเทศเมียนมา (Myanmar)",
-                "Magnitude": 2.1,
+                "Magnitude": 1.9,
                 "Depth_km": 10.0,
-                "Time_UTC": "2026-12-03 00:29:10 UTC",
-                "Time_TH": "2026-12-03 07:29:10",
-                "Comments": "ทางทิศตะวันออกเฉียงเหนือของ อ.แม่สาย จ.เชียงราย ประมาณ 79 กม."
+                "Time_UTC": "2026-12-07 10:45:42 UTC",
+                "Time_TH": "2026-12-07 17:45:42",
+                "Comments": "ทางทิศตะวันตกเฉียงเหนือของ บ้านน้ำช้าง ต.ขุนน่าน อ.เฉลิมพระเกียรติ จ.น่าน ประมาณ 51 กม."
             }
         },
         {
@@ -114,71 +60,125 @@
             "geometry": {
                 "type": "Point",
                 "coordinates": [
-                    99.742,
-                    19.783
-                ]
-            },
-            "properties": {
-                "Location": "ต.ป่าก่อดำ อ.แม่ลาว จ.เชียงราย (Tambon Pa Ko Dam, Amphoe MaeLao, ChiangRai)",
-                "Magnitude": 1.5,
-                "Depth_km": 1.0,
-                "Time_UTC": "2026-12-02 14:15:41 UTC",
-                "Time_TH": "2026-12-02 21:15:41",
-                "Comments": ""
-            }
-        },
-        {
-            "type": "Feature",
-            "geometry": {
-                "type": "Point",
-                "coordinates": [
-                    99.471,
-                    24.996
+                    100.285,
+                    21.999
                 ]
             },
             "properties": {
                 "Location": "มณฑลยูนนาน, ประเทศจีน (Yunnan, China)",
+                "Magnitude": 3.2,
+                "Depth_km": 10.0,
+                "Time_UTC": "2026-12-07 03:19:00 UTC",
+                "Time_TH": "2026-12-07 10:19:00",
+                "Comments": "ทางทิศตะวันออกเฉียงเหนือของ อ.แม่สาย จ.เชียงราย ประมาณ 178 กม."
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    96.206,
+                    18.367
+                ]
+            },
+            "properties": {
+                "Location": "ประเทศเมียนมา (Myanmar)",
+                "Magnitude": 4.4,
+                "Depth_km": 10.0,
+                "Time_UTC": "2026-12-06 23:43:08 UTC",
+                "Time_TH": "2026-12-07 06:43:08",
+                "Comments": "ทางทิศตะวันตกเฉียงเหนือของ อ.แม่สะเรียง จ.แม่ฮ่องสอน ประมาณ 184 กม."
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    98.568,
+                    21.368
+                ]
+            },
+            "properties": {
+                "Location": "ประเทศเมียนมา (Myanmar)",
+                "Magnitude": 3.0,
+                "Depth_km": 9.0,
+                "Time_UTC": "2026-12-06 18:07:27 UTC",
+                "Time_TH": "2026-12-07 01:07:27",
+                "Comments": "ทางทิศตะวันตกเฉียงเหนือของ อ.แม่สาย จ.เชียงราย ประมาณ 171 กม."
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    96.607,
+                    18.45
+                ]
+            },
+            "properties": {
+                "Location": "ประเทศเมียนมา (Myanmar)",
+                "Magnitude": 3.0,
+                "Depth_km": 7.0,
+                "Time_UTC": "2026-12-06 17:47:12 UTC",
+                "Time_TH": "2026-12-07 00:47:12",
+                "Comments": "ทางทิศตะวันตกเฉียงเหนือของ อ.แม่สะเรียง จ.แม่ฮ่องสอน ประมาณ 143 กม."
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    98.503,
+                    20.319
+                ]
+            },
+            "properties": {
+                "Location": "ประเทศเมียนมา (Myanmar)",
+                "Magnitude": 1.7,
+                "Depth_km": 10.0,
+                "Time_UTC": "2026-12-06 12:21:02 UTC",
+                "Time_TH": "2026-12-06 19:21:02",
+                "Comments": "ทางทิศตะวันตกเฉียงเหนือของ อ.เวียงแหง จ.เชียงใหม่ ประมาณ 86 กม."
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    102.421,
+                    18.755
+                ]
+            },
+            "properties": {
+                "Location": "ประเทศลาว (Laos)",
+                "Magnitude": 1.9,
+                "Depth_km": 10.0,
+                "Time_UTC": "2026-12-06 11:31:53 UTC",
+                "Time_TH": "2026-12-06 18:31:53",
+                "Comments": "ทางทิศตะวันออกเฉียงเหนือของ อ.สังคม จ.หนองคาย ประมาณ 78 กม."
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    107.689,
+                    14.869
+                ]
+            },
+            "properties": {
+                "Location": "ประเทศเวียดนาม (Vietnam)",
                 "Magnitude": 3.8,
                 "Depth_km": 10.0,
-                "Time_UTC": "2026-12-02 09:10:00 UTC",
-                "Time_TH": "2026-12-02 16:10:00",
-                "Comments": "ทางทิศตะวันตกเฉียงเหนือของ อ.แม่สาย จ.เชียงราย ประมาณ 508 กม."
-            }
-        },
-        {
-            "type": "Feature",
-            "geometry": {
-                "type": "Point",
-                "coordinates": [
-                    94.772,
-                    20.789
-                ]
-            },
-            "properties": {
-                "Location": "ประเทศเมียนมา (Myanmar)",
-                "Magnitude": 3.4,
-                "Depth_km": 10.0,
-                "Time_UTC": "2026-12-02 08:44:40 UTC",
-                "Time_TH": "2026-12-02 15:44:40",
-                "Comments": "ทางทิศตะวันตกเฉียงเหนือของ อ.เมือง จ.แม่ฮ่องสอน ประมาณ 373 กม."
-            }
-        },
-        {
-            "type": "Feature",
-            "geometry": {
-                "type": "Point",
-                "coordinates": [
-                    96.276,
-                    19.77
-                ]
-            },
-            "properties": {
-                "Location": "ประเทศเมียนมา (Myanmar)",
-                "Magnitude": 2.9,
-                "Depth_km": 10.0,
-                "Time_UTC": "2026-12-02 01:57:06 UTC",
-                "Time_TH": "2026-12-02 08:57:06",
-                "Comments": "ทางทิศตะวันตกเฉียงเหนือของ อ.เมือง จ.แม่ฮ่องสอน ประมาณ 185 กม."
+                "Time_UTC": "2026-12-06 05:47:17 UTC",
+                "Time_TH": "2026-12-06 12:47:17",
+                "Comments": "ทางทิศตะวันออกเฉียงใต้ของ อ. โขงเจียม จ.อุบลราชธานี ประมาณ 241 กม."
             }
         }
     ]
