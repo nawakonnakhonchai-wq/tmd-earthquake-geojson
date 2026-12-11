@@ -305,25 +305,41 @@ button { font: inherit; color: inherit; }
 .stepper button svg { width: 18px; height: 18px; }
 .stepper .pos { min-width: 64px; text-align: center; font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .stepper .pos small { font-weight: 500; color: var(--text-muted); font-size: 13px; }
-.f-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-muted); }
+.visual .vis-head {
+  position: absolute; left: 14px; right: 14px; top: 12px; z-index: 2;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none;
+}
+.visual .vis-head .vis-lbl { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+.visual .vis-head .vis-dir { font-size: 12px; font-weight: 700; color: var(--text-primary); text-align: right; }
+.f-info { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0; }
+.f-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); }
+.f-head-l { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
 .f-head b { color: var(--text-primary); font-weight: 700; }
-.f-head .ag { font-size: 13px; padding: 4px 11px; }
-.f-title { font-size: 24px; line-height: 1.25; font-weight: 800; margin: 10px 0 8px; letter-spacing: -.01em; }
-.f-addr { display: flex; gap: 8px; font-size: 13.5px; color: var(--text-secondary); }
-.f-addr svg { width: 16px; height: 16px; flex: none; margin-top: 2px; }
-.specs { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0; padding: 10px 14px; background: var(--surface-2); border-radius: 12px; font-size: 13.5px; font-weight: 600; }
-.specs span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.specs svg { width: 16px; height: 16px; color: var(--text-secondary); }
-.f-desc { font-size: 13.5px; color: var(--text-secondary); margin: 0 0 14px; }
-.f-desc .en { color: var(--text-muted); }
-.f-price { display: flex; align-items: baseline; gap: 10px; font-size: 13.5px; color: var(--text-secondary); margin-bottom: 14px; }
-.f-price b { font-size: 34px; line-height: 1; color: var(--ink); font-weight: 800; letter-spacing: -.02em; }
-.f-actions { display: flex; gap: 10px; }
-.btn-dark { flex: 1; height: 46px; border-radius: 12px; border: 0; background: var(--ink); color: var(--on-ink); font-weight: 700; font-size: 15px; cursor: pointer; }
+.f-head .ag { font-size: 12.5px; padding: 3px 10px; }
+.f-hero { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 6px 0 6px; }
+.f-hero .mag-big { font-size: 32px; line-height: 1; font-weight: 800; color: var(--ink); letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+.f-title { font-size: 19px; line-height: 1.3; font-weight: 800; margin: 0 0 4px; letter-spacing: -.01em; color: var(--text-primary); }
+.f-addr { font-size: 12.5px; color: var(--text-secondary); line-height: 1.45; margin: 0; }
+.f-meta {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px;
+  padding: 10px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 12.5px; line-height: 1.35;
+}
+.f-meta .mk { font-size: 11.5px; color: var(--text-muted); margin-bottom: 1px; }
+.f-meta .mv { font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.f-meta .coord-btn {
+  display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 0; border: 0; background: none;
+  font: inherit; font-weight: 600; color: var(--text-primary); cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.f-meta .coord-btn:hover { text-decoration: underline; }
+.f-meta .coord-btn svg { width: 12px; height: 12px; flex: none; color: var(--text-muted); }
+.f-info .near { margin: 0; }
+.f-actions { display: flex; gap: 8px; }
+.btn-dark { flex: 1; height: 42px; border-radius: 12px; border: 0; background: var(--ink); color: var(--on-ink); font-weight: 700; font-size: 14.5px; cursor: pointer; }
 .btn-dark:hover { background: var(--ink-hover); }
-.btn-out { height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+.btn-out { height: 42px; padding: 0 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); text-decoration: none; cursor: pointer; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .btn-out:hover { background: var(--surface-2); }
-.btn-out svg { width: 16px; height: 16px; }
+.btn-out svg { width: 14px; height: 14px; }
 .divider { height: 1px; background: var(--border); margin: 0 -22px 0 -28px; }
 .rail-head { display: flex; justify-content: space-between; align-items: baseline; }
 .rail-head h2 { font-size: 16px; margin: 0; font-weight: 700; }
@@ -531,9 +547,9 @@ footer a { color: var(--ink); }
   .featured > .visual { order: 0 !important; }
   .visual { min-height: 210px !important; height: 210px !important; background: #fcfbfa !important; border: 1px solid #e2e0dc !important; border-radius: 14px !important; }
   .visual svg.ripple { width: 100% !important; height: 100% !important; }
-  .f-title { font-size: 18px !important; margin: 4px 0 !important; }
-  .f-price b { font-size: 24px !important; }
-  .specs, .near { background: #ffffff !important; border: 1px solid #e2e0dc !important; margin: 8px 0 !important; padding: 8px 10px !important; }
+  .f-title { font-size: 17px !important; margin: 2px 0 !important; }
+  .f-hero .mag-big { font-size: 24px !important; }
+  .f-meta, .near { background: #ffffff !important; border: 1px solid #e2e0dc !important; margin: 6px 0 !important; padding: 7px 10px !important; }
   .below { padding: 14px 0 0 !important; border-top: 0 !important; gap: 12px !important; }
   .sec-head h2 { font-size: 17px !important; }
   .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; break-inside: avoid; }
@@ -646,7 +662,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
 :root:not([data-theme="dark"]) .sit-bar { background: #ffffff; }
 :root:not([data-theme="dark"]) .visual { background: #fcfbfa; border: 1px solid var(--border); }
 :root:not([data-theme="dark"]) .near { background: #ffffff; box-shadow: inset 3.5px 0 0 #ea580c; }
-:root:not([data-theme="dark"]) .specs { background: #ffffff; border: 1px solid var(--border); }
+:root:not([data-theme="dark"]) .f-meta { background: #ffffff; border: 1px solid var(--border); }
 :root:not([data-theme="dark"]) .bar-track { background: #f5f3f0; }
 :root:not([data-theme="dark"]) .kpi-ico { background: #ffffff; border: 1px solid var(--border); }
 :root:not([data-theme="dark"]) .card.dark .kpi-ico { background: rgba(255,255,255,.14); color: #ffffff; border-color: transparent; }
@@ -1044,12 +1060,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
     const x = Math.cos(lat1 * rad) * Math.sin(lat2 * rad) - Math.sin(lat1 * rad) * Math.cos(lat2 * rad) * Math.cos((lon2 - lon1) * rad);
     return Math.atan2(y, x);
   };
+  const compassTh = rad => {
+    const dirs = ["ทิศเหนือ", "ทิศตะวันออกเฉียงเหนือ", "ทิศตะวันออก", "ทิศตะวันออกเฉียงใต้", "ทิศใต้", "ทิศตะวันตกเฉียงใต้", "ทิศตะวันตก", "ทิศตะวันตกเฉียงเหนือ"];
+    const deg = ((rad * 180 / Math.PI) % 360 + 360) % 360;
+    return dirs[Math.round(deg / 45) % 8];
+  };
   // วงระยะทางรอบจุดศูนย์กลาง + นิคมฯ ที่ใกล้ที่สุดวางตามทิศและระยะจริง (วาดเป็นพิกเซลตามขนาดกล่องจริง)
   const distanceViz = (e, n, w, h) => {
     if (!n || !w || !h) return ripple(e.mag, w || 400, h || 400);
     const ink = css("--ink"), muted = css("--text-muted"), grid = css("--border-strong"), surf = css("--surface"), ring = css("--ring");
-    // เว้นด้านล่างให้ปุ่มเลื่อน (สูง ~56px) ด้านบนเหลือที่เล็กน้อย (ป้ายมุมซ้าย/ขวาอยู่นอกวงเพราะวงกลม)
-    const top = 22, bottom = 70, cx = w / 2, cy = (top + h - bottom) / 2;
+    // เว้นด้านบนให้หัวข้อทิศทาง และด้านล่างให้ปุ่มเลื่อน
+    const top = 46, bottom = 66, cx = w / 2, cy = (top + h - bottom) / 2;
     const R = Math.max(40, Math.min(w / 2 - 22, cy - top, h - bottom - cy));
     const step = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000].find(st => Math.ceil(n.d / st) <= 4) || 5000;
     const k = Math.max(2, Math.ceil(n.d / step)), ppk = R / (k * step);
@@ -1588,11 +1609,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
     const mi = magInfo(e.mag);
     const isLatest = rows[0] && rows[0].id === e.id;
     const idx = rows.indexOf(e);
+    const near = state.estates.length ? nearestEstate(e) : null;
+    const dirTxt = near ? compassTh(bearing(e.lat, e.lon, near.lat, near.lon)) : "";
+    const coordStr = `${e.lat.toFixed(3)}, ${e.lon.toFixed(3)}`;
     box.innerHTML = `
       <div class="visual">
-        <span class="badge"><i style="background:${colorOf(e.mag)}"></i>M ${e.mag.toFixed(1)}</span>
-        <span class="vis-cap">ศูนย์กลาง → นิคมฯ ใกล้สุด</span>
-        <a class="icon-btn corner" href="https://earthquake.tmd.go.th/" target="_blank" rel="noopener" title="เปิดเว็บกรมอุตุฯ" aria-label="เปิดเว็บกรมอุตุฯ">${ICON.ext}</a>
+        <div class="vis-head">
+          <span class="vis-lbl">ทิศทาง → นิคมฯ ใกล้สุด</span>
+          ${dirTxt ? `<span class="vis-dir">${dirTxt}</span>` : ""}
+        </div>
         ${idx >= RECENT ? `<div class="stepper"><button type="button" class="back" id="backEv" title="กลับไปเหตุการณ์ล่าสุด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>กลับไปเหตุการณ์ล่าสุด</button></div>` : `
         <div class="stepper" role="group" aria-label="เลื่อนดูเหตุการณ์ล่าสุด ${Math.min(RECENT, rows.length)} อันดับแรก">
           <button type="button" id="prevEv" title="เหตุการณ์ใหม่กว่า (←)" aria-label="เหตุการณ์ใหม่กว่า"${idx <= 0 ? " disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -1600,39 +1625,49 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
           <button type="button" id="nextEv" title="เหตุการณ์เก่ากว่า (→)" aria-label="เหตุการณ์เก่ากว่า"${idx >= Math.min(RECENT, rows.length) - 1 ? " disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
         </div>`}
       </div>
-      <div>
-        <div class="f-head"><b>${isLatest ? "ล่าสุด" : "เหตุการณ์ที่เลือก"}</b>${e.time ? `<span class="ag${Date.now() - e.time < 3600e3 ? " new" : ""}" title="${fmtFull(e.time)}">${ICON.clock}${ago(e.time)}</span>` : ""}</div>
-        <div class="f-title">${esc(l.th)}</div>
-        <div class="f-addr">${ICON.pin}<span>${esc(e.cmt || l.en || "-")}</span></div>
-        <div class="specs">
-          <span title="${depthDesc(e.depth)}">${ICON.depth}ลึก ${e.depth} กม. (${depthLevel(e.depth)})</span>
-          <span>${ICON.clock}${e.time ? hm(e.time) + " น." : "-"}</span>
-          <span>${ICON.globe}${e.thai ? "ในไทย" : "ต่างประเทศ"}</span>
+      <div class="f-info">
+        <div>
+          <div class="f-head">
+            <span class="f-head-l"><b>${isLatest ? "ล่าสุด" : "เหตุการณ์ที่เลือก"}</b><span>·</span><span>${e.thai ? "ในไทย" : "ต่างประเทศ"}</span></span>
+            ${e.time ? `<span class="ag${Date.now() - e.time < 3600e3 ? " new" : ""}" title="${fmtFull(e.time)}">${ICON.clock}${ago(e.time)}</span>` : ""}
+          </div>
+          <div class="f-hero">
+            <span class="mag-big">M ${e.mag.toFixed(1)}</span>
+            <span class="sev-pill"><i style="background:${colorOf(e.mag)}"></i>${mi.level}</span>
+          </div>
+          <div class="f-title">${esc(l.th)}</div>
+          <p class="f-addr">${esc(e.cmt || l.en || "-")}</p>
         </div>
-        <p class="f-desc">${e.time ? fmtFull(e.time) : ""}${l.en ? `<br><span class="en">${esc(l.en)}</span>` : ""}<br><span class="en">${e.lat.toFixed(3)}, ${e.lon.toFixed(3)}</span></p>
-        ${(() => { const n = state.estates.length ? nearestEstate(e) : null; return n ? `<div class="near" title="ระยะตรงจากจุดศูนย์กลางแผ่นดินไหวถึงนิคมฯ">
+
+        <div class="f-meta">
+          <div><div class="mk">วัน-เวลา</div><div class="mv">${e.time ? fmtFull(e.time) + " น." : "-"}</div></div>
+          <div><div class="mk">ความลึก</div><div class="mv" title="${depthDesc(e.depth)}">${e.depth} กม. (${depthLevel(e.depth)})</div></div>
+          <div><div class="mk">ระดับผลกระทบ</div><div class="mv" title="${esc(mi.desc)}">${esc(mi.desc)}</div></div>
+          <div><div class="mk">พิกัด (Lat, Lon)</div><button class="coord-btn" type="button" id="copyBtn" title="คลิกเพื่อคัดลอกพิกัด"><span>${coordStr}</span>${ICON.copy}</button></div>
+        </div>
+
+        ${near ? `<div class="near" title="ระยะตรงจากจุดศูนย์กลางแผ่นดินไหวถึงนิคมฯ">
           <span class="ico" aria-hidden="true">${ICON.factory}</span>
-          <div style="min-width:0"><div class="k">นิคมฯ ที่ใกล้ที่สุด</div><div class="nm">${esc(n.name)}</div>${n.ops ? `<div class="op">${esc(n.ops)}</div>` : ""}</div>
-          <div class="dist"><div class="k">ห่างประมาณ</div><b>${fmtKm(n.d)}<small>กม.</small></b></div>
-        </div>` : ""; })()}
-        <div class="f-price">ขนาด <b>M ${e.mag.toFixed(1)}</b> <span class="sev-pill"><i style="background:${colorOf(e.mag)}"></i>${mi.level}</span></div>
-        <div class="sev-note">${mi.desc}</div>
+          <div style="min-width:0"><div class="k">นิคมฯ ที่ใกล้ที่สุด</div><div class="nm">${esc(near.name)}</div>${near.ops ? `<div class="op">${esc(near.ops)}</div>` : ""}</div>
+          <div class="dist"><div class="k">ห่างประมาณ</div><b>${fmtKm(near.d)}<small>กม.</small></b></div>
+        </div>` : ""}
+
         <div class="f-actions">
-          <button class="btn-dark" type="button" id="flyBtn">ดูบนแผนที่</button>
-          <button class="btn-out" type="button" id="copyBtn" title="คัดลอกพิกัด" aria-label="คัดลอกพิกัด">${ICON.copy}</button>
+          <button class="btn-dark" type="button" id="flyBtn">ดูบนแผนที่ →</button>
+          <a class="btn-out" href="https://earthquake.tmd.go.th/" target="_blank" rel="noopener" title="เปิดเว็บกรมอุตุนิยมวิทยา">กรมอุตุฯ${ICON.ext}</a>
         </div>
       </div>`;
     const vis = box.querySelector(".visual");
-    vis.insertAdjacentHTML("afterbegin", distanceViz(e, state.estates.length ? nearestEstate(e) : null, vis.clientWidth, vis.clientHeight));
+    vis.insertAdjacentHTML("afterbegin", distanceViz(e, near, vis.clientWidth, vis.clientHeight));
     const on = (id, fn) => { const b = document.getElementById(id); if (b) b.onclick = fn; };
     on("prevEv", () => step(-1));
     on("nextEv", () => step(1));
     on("backEv", () => select(rows[0], true));
     document.getElementById("flyBtn").onclick = () => { select(e, true); document.querySelector(".map-wrap").scrollIntoView({ behavior: "smooth", block: "nearest" }); };
     document.getElementById("copyBtn").onclick = async ev => {
-      const b = ev.currentTarget;
-      try { await navigator.clipboard.writeText(`${e.lat}, ${e.lon}`); b.textContent = "คัดลอกแล้ว"; } catch (err) { b.textContent = `${e.lat}, ${e.lon}`; }
-      setTimeout(() => { b.innerHTML = ICON.copy; }, 1600);
+      const b = ev.currentTarget, sp = b.querySelector("span");
+      try { await navigator.clipboard.writeText(`${e.lat}, ${e.lon}`); sp.textContent = "คัดลอกแล้ว ✓"; } catch (err) { sp.textContent = `${e.lat}, ${e.lon}`; }
+      setTimeout(() => { sp.textContent = coordStr; }, 1400);
     };
   }
 
