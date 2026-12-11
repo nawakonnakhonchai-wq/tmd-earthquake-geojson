@@ -91,11 +91,12 @@ button { font: inherit; color: inherit; }
 .icon-btn:hover { background: var(--surface-2); }
 .icon-btn svg { width: 18px; height: 18px; }
 
-/* ---------- stage: map + panel ---------- */
-.stage { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); height: min(760px, calc(100vh - 120px)); min-height: 600px; border-top: 1px solid var(--border); }
+/* ---------- stage: panel + map ---------- */
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); height: min(760px, calc(100vh - 120px)); min-height: 600px; border-top: 1px solid var(--border); }
 .map-wrap {
+  order: 2;
   position: relative; background: var(--surface-3); min-width: 0;
-  margin: 18px 0 18px 28px; border-radius: 22px; overflow: hidden;
+  margin: 18px 28px 18px 0; border-radius: 22px; overflow: hidden;
   border: 1px solid var(--border); box-shadow: 0 2px 12px rgba(14, 14, 17, .05);
   isolation: isolate;
 }
@@ -276,8 +277,9 @@ button { font: inherit; color: inherit; }
 .pop-stats b { display: block; font-size: 18px; line-height: 1.2; color: var(--text-primary); font-weight: 800; }
 
 /* ---------- side panel ---------- */
-.panel { min-width: 0; overflow-y: auto; padding: 18px 24px 22px 22px; display: flex; flex-direction: column; gap: 18px; }
-.featured { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); gap: 20px; }
+.panel { order: 1; min-width: 0; overflow-y: auto; padding: 18px 22px 22px 28px; display: flex; flex-direction: column; gap: 18px; }
+.featured { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: 20px; }
+.featured > .visual { order: 2; }
 .visual {
   position: relative; border-radius: 22px; background: var(--surface-2); min-height: 300px; overflow: hidden;
   display: grid; place-items: center;
@@ -322,7 +324,7 @@ button { font: inherit; color: inherit; }
 .btn-out { height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
 .btn-out:hover { background: var(--surface-2); }
 .btn-out svg { width: 16px; height: 16px; }
-.divider { height: 1px; background: var(--border); margin: 0 -22px; }
+.divider { height: 1px; background: var(--border); margin: 0 -22px 0 -28px; }
 .rail-head { display: flex; justify-content: space-between; align-items: baseline; }
 .rail-head h2 { font-size: 16px; margin: 0; font-weight: 700; }
 .rail-head span { font-size: 13px; color: var(--text-muted); }
@@ -420,11 +422,11 @@ footer a { color: var(--ink); }
   .nav-links { display: none; }
   .status #updated { display: none; }
   .stage { grid-template-columns: 1fr; height: auto; min-height: 0; }
-  .map-wrap { height: 62vh; min-height: 420px; margin: 12px 16px 0; border-radius: 20px; }
+  .map-wrap { order: 0; height: 62vh; min-height: 420px; margin: 12px 16px 0; border-radius: 20px; }
   #map { border-radius: 20px; }
-  .panel { border-left: 0; border-top: 0; overflow: visible; padding: 18px 16px; }
+  .panel { order: 0; border-left: 0; border-top: 0; overflow: visible; padding: 18px 16px; }
   .divider { margin: 0 -16px; }
-  .featured { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); }
+  .featured { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
   .below { padding: 22px 16px; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid2 { grid-template-columns: 1fr; }
@@ -526,6 +528,7 @@ footer a { color: var(--ink); }
   #map { border-radius: 12px !important; }
   .panel { overflow: visible !important; padding: 12px 0 0 !important; gap: 10px !important; }
   .featured { grid-template-columns: 220px minmax(0, 1fr) !important; gap: 14px !important; break-inside: avoid; page-break-inside: avoid; }
+  .featured > .visual { order: 0 !important; }
   .visual { min-height: 210px !important; height: 210px !important; background: #fcfbfa !important; border: 1px solid #e2e0dc !important; border-radius: 14px !important; }
   .visual svg.ripple { width: 100% !important; height: 100% !important; }
   .f-title { font-size: 18px !important; margin: 4px 0 !important; }
