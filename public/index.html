@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
 <style>
 :root {
   color-scheme: light;
@@ -155,12 +156,80 @@ button { font: inherit; color: inherit; }
 :root[data-theme="dark"] .theme-btn .sun { display: none; }
 :root[data-theme="dark"] .theme-btn .moon { display: block; }
 .estate {
-  width: 11px; height: 11px; transform: translate(-50%, -50%) rotate(45deg); background: var(--surface);
-  border: 2px solid var(--ink); border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.25); cursor: pointer;
+  width: 10px; height: 10px; transform: translate(-50%, -50%) rotate(45deg); background: var(--surface);
+  border: 2px solid #334155; border-radius: 2px; box-shadow: 0 1px 3px rgba(0,0,0,.22); cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease;
 }
-.estate.hq { background: var(--ink); }
-.map-legend .est { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
-.map-legend .est i { width: 10px; height: 10px; border-radius: 2px; transform: rotate(45deg); background: var(--surface); border: 2px solid var(--ink); box-shadow: none; }
+:root[data-theme="dark"] .estate { border-color: #cbd5e1; }
+.estate:hover { transform: translate(-50%, -50%) rotate(45deg) scale(1.25); }
+.estate.hq { background: #334155; }
+:root[data-theme="dark"] .estate.hq { background: #cbd5e1; }
+
+/* Cluster badges */
+.eq-cluster-wrap, .est-cluster-wrap { background: transparent; border: 0; }
+.eq-cluster {
+  position: relative; display: grid; place-items: center; border-radius: 50%;
+  color: #ffffff; font-weight: 800; font-size: 12.5px; line-height: 1; font-variant-numeric: tabular-nums;
+  border: 2.5px solid var(--ring); box-shadow: 0 2px 8px rgba(0,0,0,.22);
+  transition: transform .16s ease;
+}
+:root[data-theme="dark"] .eq-cluster.light-txt { color: #111113; }
+.eq-cluster::before {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%;
+  background: var(--cc, #cc4b25); opacity: .22; z-index: -1; pointer-events: none;
+}
+.eq-cluster:hover { transform: scale(1.08); }
+.est-cluster {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  height: 24px; padding: 0 8px; border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1.5px solid #475569; color: #1e293b;
+  font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 6px rgba(15,23,42,.14); backdrop-filter: blur(4px);
+  transform: translate(-50%, -50%); white-space: nowrap; transition: transform .15s ease;
+}
+:root[data-theme="dark"] .est-cluster { border-color: #94a3b8; color: #f1f5f9; }
+.est-cluster i { width: 7px; height: 7px; border-radius: 1.5px; transform: rotate(45deg); border: 1.5px solid currentColor; flex: none; }
+.est-cluster:hover { transform: translate(-50%, -50%) scale(1.08); }
+
+/* Selected quake highlight ring */
+.eq-sel-ring {
+  width: 28px; height: 28px; border-radius: 50%; transform: translate(-50%, -50%);
+  border: 2.5px solid var(--ink); background: color-mix(in srgb, var(--ink) 10%, transparent);
+  pointer-events: none; animation: eqPulse 2s ease-out infinite;
+}
+@keyframes eqPulse {
+  0% { transform: translate(-50%, -50%) scale(.75); opacity: .95; }
+  70% { transform: translate(-50%, -50%) scale(1.55); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1.55); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .eq-sel-ring { animation: none; } }
+
+/* Map bottom-left controls: view reset + basemap switcher */
+.map-tools {
+  position: absolute; z-index: 500; left: 60px; bottom: 18px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; pointer-events: none;
+}
+.map-tools > * { pointer-events: auto; }
+.map-seg {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 11px; box-shadow: var(--shadow);
+}
+.map-seg button {
+  border: 0; background: none; color: var(--text-secondary); cursor: pointer;
+  height: 28px; padding: 0 9px; border-radius: 8px; font-size: 12px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; transition: background .14s, color .14s;
+}
+.map-seg button:hover { background: var(--surface-2); color: var(--ink); }
+.map-seg button.on { background: var(--ink); color: var(--on-ink); }
+.map-seg button svg { width: 13px; height: 13px; flex: none; }
+@media (max-width: 640px) {
+  .map-tools { left: 10px; bottom: 108px; }
+  .map-seg button { padding: 0 7px; font-size: 11.5px; }
+}
+.map-legend .est { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); cursor: pointer; }
+.map-legend .est i { width: 10px; height: 10px; border-radius: 2px; transform: rotate(45deg); background: var(--surface); border: 2px solid #334155; box-shadow: none; }
+:root[data-theme="dark"] .map-legend .est i { border-color: #cbd5e1; }
 .near {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
   margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border);
@@ -444,7 +513,7 @@ footer a { color: var(--ink); }
     --m1: #f2a072 !important; --m2: #e8733f !important; --m3: #cc4b25 !important; --m4: #9c2f1a !important; --m5: #651a10 !important;
     --on-ink: #ffffff !important; --on-ink-muted: rgba(255,255,255,.72) !important;
   }
-  .wd-side, .nav-links, .nav-right .icon-btn, .nav-home, .overlay, .stepper, .f-actions, .sit-actions,
+  .wd-side, .nav-links, .nav-right .icon-btn, .nav-home, .overlay, .map-tools, .stepper, .f-actions, .sit-actions,
   .bar-clear, #csvBtn, .more-row, .rail-more, .rail-head, .rail, .panel .divider,
   .leaflet-control-zoom, .visual .corner, #scroll-prog { display: none !important; }
   html, body { background: #ffffff !important; padding-left: 0 !important; font-size: 12.5px !important; }
@@ -646,6 +715,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
           <button class="clear" id="qClear" type="button" aria-label="ล้างคำค้น">✕</button>
         </div>
       </div>
+      <div class="map-tools" aria-label="ควบคุมมุมมองและพื้นหลังแผนที่">
+        <div class="map-seg" id="viewBtns" role="group" aria-label="มุมมองแผนที่">
+          <button type="button" id="btnFocusTH" title="ซูมกลับมาที่ประเทศไทยและพื้นที่ใกล้เคียง">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>โฟกัสไทย
+          </button>
+          <button type="button" id="btnFitAll" title="ซูมออกให้เห็นทุกเหตุการณ์ตามตัวกรอง">ทั้งหมด</button>
+        </div>
+        <div class="map-seg" id="baseSwitch" role="group" aria-label="เลือกพื้นหลังแผนที่">
+          <button type="button" data-base="voyager" title="แผนที่ละเอียด (Esri World Topo)">ละเอียด</button>
+          <button type="button" data-base="clean" title="แผนที่เรียบ (Esri Light Gray)">เรียบ</button>
+          <button type="button" data-base="sat" title="ภาพถ่ายดาวเทียม (Esri Imagery)">ดาวเทียม</button>
+        </div>
+      </div>
       <div class="map-legend" id="legend"></div>
     </div>
 
@@ -747,6 +829,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
 (() => {
   const DATA_URLS = ["earthquake_history.geojson", "earthquake_latest.geojson"];
@@ -892,21 +975,116 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
   };
 
   // ---------- map ----------
-  const map = L.map("map", { zoomControl: false, worldCopyJump: true, fadeAnimation: false }).setView([15, 100], 5);
+  const TH_BOUNDS = [[5.5, 96.5], [21.2, 106.2]];
+  const map = L.map("map", { zoomControl: false, worldCopyJump: true, fadeAnimation: false }).setView([14.2, 101.0], 6);
   L.control.zoom({ position: "bottomleft" }).addTo(map);
   map.createPane("labels"); map.getPane("labels").style.zIndex = 350; map.getPane("labels").style.pointerEvents = "none";
-  const base = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
-  const tileName = () => document.documentElement.dataset.theme === "dark" ? "World_Dark_Gray" : "World_Light_Gray";
-  const baseTiles = L.tileLayer(`${base}${tileName()}_Base/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16, attribution: "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors" }).addTo(map);
-  const labelTiles = L.tileLayer(`${base}${tileName()}_Reference/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16, pane: "labels" }).addTo(map);
-  map.createPane("estates"); map.getPane("estates").style.zIndex = 620;
-  const estateLayer = L.layerGroup().addTo(map);
-  const dotLayer = L.layerGroup().addTo(map);
+  map.createPane("estates"); map.getPane("estates").style.zIndex = 440;
+  map.createPane("quakes"); map.getPane("quakes").style.zIndex = 520;
+  map.createPane("tags"); map.getPane("tags").style.zIndex = 660; map.getPane("tags").style.pointerEvents = "none";
+
+  const baseGroup = L.layerGroup().addTo(map);
+  let savedBase = "voyager";
+  try { const b = localStorage.getItem("quake-basemap"); if (["voyager", "clean", "sat"].includes(b)) savedBase = b; } catch (e) {}
+  state.basemap = savedBase;
+
+  function applyBasemap() {
+    baseGroup.clearLayers();
+    const isDark = document.documentElement.dataset.theme === "dark";
+    const mode = state.basemap || "voyager";
+    const esriAttr = "Tiles &copy; Esri &mdash; Esri, HERE, Garmin, OpenStreetMap contributors";
+    const canvas = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
+    if (mode === "sat") {
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: "Tiles &copy; Esri" }).addTo(baseGroup);
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, pane: "labels" }).addTo(baseGroup);
+    } else if (mode === "clean") {
+      const tn = isDark ? "World_Dark_Gray" : "World_Light_Gray";
+      L.tileLayer(`${canvas}${tn}_Base/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16, attribution: esriAttr }).addTo(baseGroup);
+      L.tileLayer(`${canvas}${tn}_Reference/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16, pane: "labels" }).addTo(baseGroup);
+    } else {
+      if (isDark) {
+        L.tileLayer(`${canvas}World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16, attribution: esriAttr }).addTo(baseGroup);
+        L.tileLayer(`${canvas}World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, { maxZoom: 16, pane: "labels" }).addTo(baseGroup);
+      } else {
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", { maxZoom: 18, attribution: esriAttr }).addTo(baseGroup);
+      }
+    }
+    document.querySelectorAll("#baseSwitch button[data-base]").forEach(btn => {
+      const on = btn.dataset.base === mode;
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", String(on));
+    });
+  }
+  applyBasemap();
+  document.getElementById("baseSwitch")?.addEventListener("click", ev => {
+    const btn = ev.target.closest("button[data-base]");
+    if (!btn) return;
+    state.basemap = btn.dataset.base;
+    try { localStorage.setItem("quake-basemap", state.basemap); } catch (e) {}
+    applyBasemap();
+  });
+
+  const hasCluster = typeof L.markerClusterGroup === "function";
+  const estateLayer = (hasCluster ? L.markerClusterGroup({
+    clusterPane: "estates",
+    maxClusterRadius: 40,
+    spiderfyOnMaxZoom: true,
+    showCoverageOnHover: false,
+    zoomToBoundsOnClick: true,
+    disableClusteringAtZoom: 10,
+    iconCreateFunction: cluster => {
+      const cnt = cluster.getChildCount();
+      return L.divIcon({
+        className: "est-cluster-wrap",
+        iconSize: [0, 0],
+        html: `<div class="est-cluster" title="กลุ่มนิคมอุตสาหกรรม ${cnt} แห่ง (คลิกเพื่อขยาย)"><i></i>${cnt}</div>`
+      });
+    }
+  }) : L.layerGroup()).addTo(map);
+
+  const dotLayer = (hasCluster ? L.markerClusterGroup({
+    clusterPane: "quakes",
+    maxClusterRadius: 42,
+    spiderfyOnMaxZoom: true,
+    showCoverageOnHover: false,
+    zoomToBoundsOnClick: true,
+    disableClusteringAtZoom: 9,
+    animate: true,
+    animateAddingMarkers: false,
+    iconCreateFunction: cluster => {
+      const kids = cluster.getAllChildMarkers();
+      const maxMag = kids.reduce((m, mk) => Math.max(m, mk.options.eqMag || 0), 0);
+      const cnt = kids.length;
+      const sz = cnt >= 50 ? 40 : cnt >= 15 ? 34 : 28;
+      const bg = colorOf(maxMag);
+      const lightTxt = document.documentElement.dataset.theme === "dark" && maxMag >= 4;
+      return L.divIcon({
+        className: "eq-cluster-wrap",
+        iconSize: [sz, sz],
+        html: `<div class="eq-cluster${lightTxt ? " light-txt" : ""}" style="width:${sz}px;height:${sz}px;background:${bg};--cc:${bg}" title="${cnt} เหตุการณ์ · สูงสุด M ${maxMag.toFixed(1)} (คลิกเพื่อขยาย)">${cnt}</div>`
+      });
+    }
+  }) : L.layerGroup()).addTo(map);
+
   const tagLayer = L.layerGroup().addTo(map);
   const markerById = new Map();
   let firstFit = true;
   // เว้นที่ด้านบนให้พ้นแถบตัวกรอง/ช่องค้นหาที่ลอยอยู่บนแผนที่
-  const POP_OPTS = { minWidth: 250, maxWidth: 300, autoPanPaddingTopLeft: [20, 150], autoPanPaddingBottomRight: [20, 20] };
+  const POP_OPTS = { minWidth: 250, maxWidth: 300, autoPanPaddingTopLeft: [20, 150], autoPanPaddingBottomRight: [20, 40] };
+
+  function focusThailand(animate = true) {
+    map.fitBounds(TH_BOUNDS, { paddingTopLeft: [0, 96], paddingBottomRight: [0, 36], maxZoom: 6, animate });
+  }
+  function fitAllRows(rows, animate = true) {
+    if (!rows || !rows.length) return focusThailand(animate);
+    map.fitBounds(L.latLngBounds(rows.map(e => [e.lat, e.lon])).pad(0.14), { maxZoom: 8, paddingTopLeft: [0, 110], paddingBottomRight: [0, 40], animate });
+  }
+  document.getElementById("btnFocusTH")?.addEventListener("click", () => focusThailand(true));
+  document.getElementById("btnFitAll")?.addEventListener("click", () => fitAllRows(filtered(), true));
+
+  // ซ่อนป้ายลอยชั่วคราวตอนเปิด popup เพื่อไม่ให้ทับกัน
+  map.on("popupopen", () => { map.getPane("tags").style.opacity = "0"; });
+  map.on("popupclose", () => { map.getPane("tags").style.opacity = "1"; });
 
   function popupHtml(e) {
     const l = splitLoc(e.loc);
@@ -933,14 +1111,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
   function renderEstates() {
     estateLayer.clearLayers();
     if (!state.showEstates) return;
-    state.estates.forEach(x => {
+    const list = state.estates.map(x => {
       const hq = /สำนักงานใหญ่/.test(x.ops);
       const icon = L.divIcon({ className: "", iconSize: [0, 0], html: `<div class="estate${hq ? " hq" : ""}"></div>` });
-      L.marker([x.lat, x.lon], { icon, pane: "estates", keyboard: false })
+      return L.marker([x.lat, x.lon], { icon, pane: "estates", keyboard: false })
         .bindTooltip(`นิคมฯ ${esc(x.name)}`, { direction: "top", offset: [0, -8] })
-        .bindPopup(() => estatePopup(x), POP_OPTS)
-        .addTo(estateLayer);
+        .bindPopup(() => estatePopup(x), POP_OPTS);
     });
+    if (hasCluster && typeof estateLayer.addLayers === "function") estateLayer.addLayers(list);
+    else list.forEach(m => m.addTo(estateLayer));
   }
   function estatePopup(x) {
     const rows = filtered().map(e => ({ e, d: distKm(e.lat, e.lon, x.lat, x.lon) })).sort((a, b) => a.d - b.d);
@@ -1168,35 +1347,38 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
     $("kDepthNote").title = "แผ่นดินไหวตื้น (≤ 10 กม.) มักทำให้รู้สึกถึงแรงสั่นสะเทือนบนผิวดินชัดกว่าแผ่นดินไหวลึกในขนาดเดียวกัน";
   }
 
+  function renderTag(sel) {
+    tagLayer.clearLayers();
+    if (!sel) return;
+    const pulseIcon = L.divIcon({ className: "", iconSize: [0, 0], html: '<div class="eq-sel-ring"></div>' });
+    L.marker([sel.lat, sel.lon], { icon: pulseIcon, pane: "tags", interactive: false, keyboard: false }).addTo(tagLayer);
+    const icon = L.divIcon({ className: "", iconSize: [0, 0], html: `<span class="tag sel"><b>M ${sel.mag.toFixed(1)}</b> · ${esc(shortPlace(sel.loc))}</span>` });
+    L.marker([sel.lat, sel.lon], { icon, pane: "tags", zIndexOffset: 1000, keyboard: false }).on("click", () => select(sel, true)).addTo(tagLayer);
+  }
+
   function renderMap(rows) {
     dotLayer.clearLayers(); tagLayer.clearLayers(); markerById.clear();
-    const k = rows.length > 150 ? 0.6 : rows.length > 40 ? 0.8 : 1;
+    const k = rows.length > 150 ? 0.68 : rows.length > 40 ? 0.84 : 1;
     const sel = selected(rows);
-    [...rows].sort((a, b) => a.mag - b.mag).forEach(e => {
-      const m = L.circleMarker([e.lat, e.lon], { radius: Math.max(3, radiusOf(e.mag) * k), color: css("--ring"), weight: 1.5, fillColor: colorOf(e.mag), fillOpacity: 0.9 })
-        .bindPopup(() => popupHtml(e), POP_OPTS).on("click", () => select(e, false));
-      m.addTo(dotLayer); markerById.set(e.id, m);
+    const markers = [...rows].sort((a, b) => a.mag - b.mag).map(e => {
+      const m = L.circleMarker([e.lat, e.lon], {
+        pane: "quakes", eqMag: e.mag,
+        radius: Math.max(4, radiusOf(e.mag) * k),
+        color: css("--ring"), weight: 1.8, fillColor: colorOf(e.mag), fillOpacity: 0.84
+      })
+        .bindTooltip(`<b>M ${e.mag.toFixed(1)}</b> · ${esc(shortPlace(e.loc))}`, { direction: "top", offset: [0, -6] })
+        .bindPopup(() => popupHtml(e), POP_OPTS)
+        .on("click", () => select(e, false));
+      markerById.set(e.id, m);
+      return m;
     });
-    // ป้ายลอยบนแผนที่: เลือกเหตุการณ์ที่เลือกอยู่ก่อน + ขนาดใหญ่สุดไม่เกิน 4 ป้าย โดยเว้นระยะไม่ให้ป้ายซ้อนทับกัน
-    const tagged = [];
-    if (sel) tagged.push(sel);
-    for (const e of [...rows].sort((a, b) => b.mag - a.mag)) {
-      if (tagged.length >= 4) break;
-      if (tagged.includes(e)) continue;
-      if (tagged.some(t => Math.hypot(e.lat - t.lat, e.lon - t.lon) < 1.8)) continue;
-      tagged.push(e);
-    }
-    tagged.forEach(e => {
-      const isSel = sel && e.id === sel.id;
-      const icon = L.divIcon({ className: "", iconSize: [0, 0], html: `<span class="tag${isSel ? " sel" : ""}"><b>M ${e.mag.toFixed(1)}</b> · ${esc(shortPlace(e.loc))}</span>` });
-      L.marker([e.lat, e.lon], { icon, zIndexOffset: isSel ? 1000 : 0, keyboard: false }).on("click", () => select(e, false)).addTo(tagLayer);
-    });
+    if (hasCluster && typeof dotLayer.addLayers === "function") dotLayer.addLayers(markers);
+    else markers.forEach(m => m.addTo(dotLayer));
+    renderTag(sel);
     if (firstFit && rows.length) {
       map.invalidateSize();
-      const regional = rows.filter(e => e.lat >= -2 && e.lat <= 28 && e.lon >= 88 && e.lon <= 112);
-      const fitRows = regional.length ? regional : rows;
-      map.fitBounds(L.latLngBounds(fitRows.map(e => [e.lat, e.lon])).pad(0.14), { maxZoom: 7, paddingTopLeft: [0, 110] });
-      if (map.getZoom() < 4) map.setView([15.2, 100.5], 5);
+      if (state.region === "th" || state.q.trim()) fitAllRows(rows, false);
+      else focusThailand(false);
       firstFit = false;
     }
   }
@@ -1214,12 +1396,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
     if (!e) return;
     state.sel = e.id; state.selKey = e.key;
     const rows = filtered();
-    renderFeatured(rows); renderRail(rows); renderMap(rows); renderTimeline(rows);
+    renderFeatured(rows); renderRail(rows); renderTag(e); renderTimeline(rows);
     if (fly) {
-      map.flyTo([e.lat, e.lon], Math.max(map.getZoom(), 7), { duration: 0.8 });
-      setTimeout(() => markerById.get(e.id)?.openPopup(), 850);
+      map.flyTo([e.lat, e.lon], Math.max(map.getZoom(), 9), { duration: 0.75 });
+      setTimeout(() => markerById.get(e.id)?.openPopup(), 820);
     } else {
-      markerById.get(e.id)?.openPopup(); // วาดจุดใหม่แล้ว เปิด popup ของจุดที่คลิกอีกครั้ง
+      markerById.get(e.id)?.openPopup();
     }
     const card = document.querySelector(`.erow[data-id="${e.id}"]`);
     card?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
@@ -1530,8 +1712,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
     if (document.documentElement.dataset.theme === "dark") {
       printPrevTheme = "dark";
       document.documentElement.dataset.theme = "light";
-      baseTiles.setUrl(`${base}${tileName()}_Base/MapServer/tile/{z}/{y}/{x}`);
-      labelTiles.setUrl(`${base}${tileName()}_Reference/MapServer/tile/{z}/{y}/{x}`);
+      applyBasemap();
       if (state.all.length) render();
     }
     map.invalidateSize();
@@ -1540,8 +1721,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
     if (printPrevTheme === "dark") {
       document.documentElement.dataset.theme = "dark";
       printPrevTheme = null;
-      baseTiles.setUrl(`${base}${tileName()}_Base/MapServer/tile/{z}/{y}/{x}`);
-      labelTiles.setUrl(`${base}${tileName()}_Reference/MapServer/tile/{z}/{y}/{x}`);
+      applyBasemap();
       if (state.all.length) render();
     }
     setTimeout(() => map.invalidateSize(), 150);
@@ -1561,8 +1741,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
     document.documentElement.dataset.theme = t;
     try { localStorage.setItem("theme", t); } catch (e) {}
     syncThemeBtn();
-    baseTiles.setUrl(`${base}${tileName()}_Base/MapServer/tile/{z}/{y}/{x}`);
-    labelTiles.setUrl(`${base}${tileName()}_Reference/MapServer/tile/{z}/{y}/{x}`);
+    applyBasemap();
     if (state.all.length) render();
   });
   document.querySelectorAll("th[data-k]").forEach(th => th.addEventListener("click", () => {
@@ -1676,8 +1855,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
     {t:'สภาพอากาศ 77 จังหวัด',u:'https://nawakonnakhonchai-wq.github.io/WeatherForecastDaily/',c:'#f59e0b',k:'WeatherForecastDaily'},
     {t:'แผ่นดินไหว TMD',u:'https://tmd-earthquake.nawakonnakhonchai.workers.dev/',c:'#f97316',k:'tmd-earthquake'},
     {t:'สิ่งแวดล้อม E-Monitoring',u:'https://nawakonnakhonchai-wq.github.io/E-Monitoring_Dashboard/',c:'#10b981',k:'E-Monitoring_Dashboard'},
-    {t:'แผนที่ความเสี่ยง Riskmap',u:'https://thanawan-ki.github.io/ieat-emonitoring-line-alert/dss-riskmap.html?view=data',c:'#e11d48',k:'dss-riskmap'},
-    {t:'ติดตามข่าว News Keyword',u:'https://news-keyword-dashboard.nawakonnakhonchai.workers.dev/',c:'#8b5cf6',k:'news-keyword-dashboard'}
+    {t:'แผนที่ความเสี่ยง Riskmap',u:'https://thanawan-ki.github.io/ieat-emonitoring-line-alert/dss-riskmap.html?view=data',c:'#e11d48',k:'dss-riskmap'}
   ];
   var anchor=document.querySelector('a.nav-home, a.ni-home, .wd-side a[href="https://nawakonnakhonchai-wq.github.io/index.html"]');
   if(!anchor)return;
