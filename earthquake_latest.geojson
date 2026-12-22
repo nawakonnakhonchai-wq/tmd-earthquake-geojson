@@ -6,6 +6,60 @@
             "geometry": {
                 "type": "Point",
                 "coordinates": [
+                    94.237,
+                    17.051
+                ]
+            },
+            "properties": {
+                "Location": "ประเทศเมียนมา (Myanmar)",
+                "Magnitude": 4.1,
+                "Depth_km": 122.0,
+                "Time_UTC": "2026-12-21 15:19:01 UTC",
+                "Time_TH": "2026-12-21 22:19:01",
+                "Comments": "ทางทิศตะวันตกเฉียงใต้ของ อ.สบเมย จ.แม่ฮ่องสอน ประมาณ 405 กม."
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    98.373,
+                    19.477
+                ]
+            },
+            "properties": {
+                "Location": "ต.แม่นาเติง อ.ปาย จ.แม่ฮ่องสอน (Tambon Mae Na Toeng, Amphoe Pai, MaeHongSon)",
+                "Magnitude": 1.8,
+                "Depth_km": 1.0,
+                "Time_UTC": "2026-12-21 12:47:26 UTC",
+                "Time_TH": "2026-12-21 19:47:26",
+                "Comments": ""
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
+                    98.741,
+                    19.933
+                ]
+            },
+            "properties": {
+                "Location": "ประเทศเมียนมา (Myanmar)",
+                "Magnitude": 1.7,
+                "Depth_km": 4.0,
+                "Time_UTC": "2026-12-21 10:51:44 UTC",
+                "Time_TH": "2026-12-21 17:51:44",
+                "Comments": "ทางทิศตะวันออกเฉียงเหนือของ อ.เวียงแหง จ.เชียงใหม่ ประมาณ 43 กม."
+            }
+        },
+        {
+            "type": "Feature",
+            "geometry": {
+                "type": "Point",
+                "coordinates": [
                     96.516,
                     18.842
                 ]
@@ -125,60 +179,6 @@
                 "Time_UTC": "2026-12-19 16:30:57 UTC",
                 "Time_TH": "2026-12-19 23:30:57",
                 "Comments": "ทางทิศตะวันตกเฉียงใต้ของ อ.แม่สอด จ.ตาก ประมาณ 250 กม."
-            }
-        },
-        {
-            "type": "Feature",
-            "geometry": {
-                "type": "Point",
-                "coordinates": [
-                    97.773,
-                    17.863
-                ]
-            },
-            "properties": {
-                "Location": "ต.แม่สามแลบ อ.สบเมย จ.แม่ฮ่องสอน (Tambon Mae Sam Laep, Amphoe SopMoei, MaeHongSon)",
-                "Magnitude": 2.1,
-                "Depth_km": 1.0,
-                "Time_UTC": "2026-12-19 14:52:43 UTC",
-                "Time_TH": "2026-12-19 21:52:43",
-                "Comments": ""
-            }
-        },
-        {
-            "type": "Feature",
-            "geometry": {
-                "type": "Point",
-                "coordinates": [
-                    99.809,
-                    21.151
-                ]
-            },
-            "properties": {
-                "Location": "ประเทศเมียนมา (Myanmar)",
-                "Magnitude": 2.3,
-                "Depth_km": 10.0,
-                "Time_UTC": "2026-12-19 13:01:36 UTC",
-                "Time_TH": "2026-12-19 20:01:36",
-                "Comments": "ทางทิศตะวันตกเฉียงเหนือของ อ.แม่สาย จ.เชียงราย ประมาณ 80 กม."
-            }
-        },
-        {
-            "type": "Feature",
-            "geometry": {
-                "type": "Point",
-                "coordinates": [
-                    100.009,
-                    21.208
-                ]
-            },
-            "properties": {
-                "Location": "ประเทศเมียนมา (Myanmar)",
-                "Magnitude": 2.5,
-                "Depth_km": 10.0,
-                "Time_UTC": "2026-12-19 12:52:04 UTC",
-                "Time_TH": "2026-12-19 19:52:04",
-                "Comments": "ทางทิศตะวันออกเฉียงเหนือของ อ.แม่สาย จ.เชียงราย ประมาณ 87 กม."
             }
         }
     ]
