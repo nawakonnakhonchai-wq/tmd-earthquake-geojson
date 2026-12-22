@@ -949,64 +949,303 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
   .map-legend { right: 10px; bottom: 22px; padding: 6px 8px; }
   .map-legend .row { gap: 6px; flex-wrap: wrap; }
 }
+/* ===== QuakeDash v3: SkyDream-Inspired Bento Grid ===== */
+:root:not([data-theme="dark"]) {
+  --canvas: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #f6f7f9;
+  --surface-3: #eef0f4;
+  --border: #eaedf2;
+  --border-strong: #d5dae3;
+  --grid: #eef1f5;
+  --bar: #fb923c;
+  --bar-track-bg: #eef0f4;
+  --bar-peak: #ea580c;
+  --bento-shadow: 0 2px 10px rgba(15, 23, 42, .04), 0 1px 2px rgba(15, 23, 42, .025);
+}
+:root[data-theme="dark"] {
+  --canvas: #0b0d12;
+  --surface: #141720;
+  --surface-2: #1b1f2b;
+  --surface-3: #232836;
+  --border: #252b3b;
+  --border-strong: #374056;
+  --grid: #1f2433;
+  --bar: #fb923c;
+  --bar-track-bg: #1e2330;
+  --bar-peak: #f97316;
+  --bento-shadow: 0 4px 18px rgba(0, 0, 0, .35);
+}
+body {
+  padding-left: 0 !important;
+  background: var(--canvas) !important;
+  color: var(--text-primary);
+}
+.bento-shell {
+  max-width: 1520px; margin: 0 auto; padding: 16px 22px 34px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+/* Floating Pill Top Navigation */
+.bento-nav {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding: 10px 16px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--bento-shadow);
+  position: relative; z-index: 900;
+}
+.bn-left { display: flex; align-items: center; gap: 12px; }
+.bn-left .brand-w { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+.bn-left .logo-mark {
+  width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #f97316, #dc2626); color: #fff;
+  box-shadow: 0 3px 10px rgba(249, 115, 22, .28);
+}
+.bn-left .logo-t { font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.bn-left .logo-t b { color: #f97316; }
+
+/* EMCC Hub dropdown inside top pill nav */
+.bento-nav .hub-wrap { position: relative; }
+.bento-nav .hub-btn {
+  padding: 6px 12px !important; border-radius: 999px !important;
+  background: var(--surface-2) !important; border: 1px solid var(--border) !important;
+  font-size: 13px !important; font-weight: 600 !important; gap: 6px !important; opacity: 1 !important;
+}
+.bento-nav .hub-btn svg.h-ic-home { width: 15px !important; height: 15px !important; }
+.bento-nav .hub-btn:hover, .bento-nav .hub-wrap.open .hub-btn { border-color: var(--border-strong) !important; background: var(--surface-3) !important; }
+.bento-nav .hub-menu {
+  position: absolute; top: calc(100% + 8px); left: 0; width: 248px; margin: 0 !important; z-index: 1200;
+  background: var(--surface) !important; border: 1px solid var(--border) !important;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, .14) !important; border-radius: 16px !important; padding: 8px !important;
+}
+
+.bento-pills {
+  display: inline-flex !important; align-items: center; gap: 4px !important;
+  padding: 4px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border);
+}
+.bento-pills a {
+  padding: 6px 16px !important; border-radius: 999px; border-bottom: 0 !important;
+  font-size: 13.5px; font-weight: 600; color: var(--text-secondary); text-decoration: none;
+  transition: background .16s, color .16s;
+}
+.bento-pills a:hover { color: var(--ink); }
+.bento-pills a.on { background: var(--ink) !important; color: var(--on-ink) !important; }
+.bento-pills .shl { display: none !important; }
+
+.bn-right { display: flex; align-items: center; gap: 10px; }
+.bn-right .status {
+  padding: 6px 12px; border-radius: 999px; background: var(--good-bg); color: var(--good);
+  font-size: 12.5px; font-weight: 700;
+}
+.bn-tools { display: inline-flex; align-items: center; gap: 6px; }
+.bn-tools .icon-btn {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink);
+}
+.bn-tools .icon-btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
+.bn-tools .icon-btn svg { width: 16px; height: 16px; }
+.bn-right .sit-btn {
+  height: 36px; padding: 0 16px; border-radius: 999px; border: 0;
+  background: linear-gradient(135deg, #f97316, #ea580c); color: #ffffff;
+  font-size: 13px; font-weight: 700; box-shadow: 0 3px 12px rgba(234, 88, 12, .28);
+  transition: transform .15s, box-shadow .15s;
+}
+.bn-right .sit-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(234, 88, 12, .36); background: linear-gradient(135deg, #ea580c, #dc2626); color: #ffffff; }
+
+/* Sub-header & Filter Strip */
+.bento-sub {
+  display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px 18px;
+  padding: 2px 4px; position: relative; z-index: 800;
+}
+.bs-left { min-width: 0; flex: 1 1 360px; }
+.bs-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; }
+.bs-title-row h1 { margin: 0; font-size: 23px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); line-height: 1.2; }
+.bs-sub { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.bento-sub .sit-badge { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.bento-sub .sit-text { margin-top: 4px; font-size: 13px; color: var(--text-secondary); }
+.bento-sub .sit-text b { color: var(--ink); }
+.bento-sub .sit-text b.hz-mag { color: #ea580c; }
+
+.bs-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.bs-controls .search {
+  display: flex; align-items: center; gap: 8px; width: 220px; height: 38px; padding: 0 13px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+  box-shadow: var(--bento-shadow);
+}
+.bs-controls .search:focus-within { border-color: #f97316; box-shadow: 0 0 0 3px rgba(249, 115, 22, .12); }
+.bs-controls .search svg { width: 15px; height: 15px; color: var(--text-muted); flex: none; }
+.bs-controls .search input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 13px; font-weight: 500; color: var(--ink); }
+.bs-controls .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.bs-controls .chip {
+  height: 38px; padding: 0 13px; border-radius: 999px; font-size: 13px; font-weight: 600;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--bento-shadow);
+}
+.bs-controls .chip.active { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.bs-controls .layer-toggles { display: inline-flex; align-items: center; gap: 7px; margin-left: 0; }
+.bs-controls .lt-pill { height: 38px; padding: 0 13px; border-radius: 999px; box-shadow: var(--bento-shadow); }
+
+/* Main 3-Column Bento Grid */
+.bento-grid {
+  display: grid; grid-template-columns: 272px minmax(0, 1.48fr) 348px; gap: 16px; align-items: start;
+}
+.bento-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.bento-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+  padding: 18px 20px; box-shadow: var(--bento-shadow); min-width: 0;
+}
+.bento-card h3 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
+.bento-card .hint { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+.bc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+
+/* Signature Bento KPI Cards with Colorful Circle Icons + Black ↗ Corner Button */
+.b-kpi { padding: 16px 18px; position: relative; transition: transform .16s, box-shadow .16s, border-color .16s; }
+.b-kpi.kpi-click { cursor: pointer; }
+.b-kpi.kpi-click:hover { transform: translateY(-2px); border-color: var(--border-strong); box-shadow: 0 8px 24px rgba(15, 23, 42, .08); }
+.b-kpi.kpi-click.active { border-color: #f97316; box-shadow: 0 0 0 2px rgba(249, 115, 22, .18); }
+.bk-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.bk-ico {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none; color: #ffffff;
+}
+.bk-ico svg { width: 17px; height: 17px; }
+.bk-ico.ico-orange { background: linear-gradient(135deg, #fb923c, #ea580c); box-shadow: 0 3px 10px rgba(234, 88, 12, .25); }
+.bk-ico.ico-red { background: linear-gradient(135deg, #f87171, #dc2626); box-shadow: 0 3px 10px rgba(220, 38, 38, .25); }
+.bk-ico.ico-green { background: linear-gradient(135deg, #34d399, #059669); box-shadow: 0 3px 10px rgba(5, 150, 105, .25); }
+.bk-label { font-size: 13.5px; font-weight: 700; color: var(--text-secondary); flex: 1; }
+.bk-arrow {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--on-ink);
+  display: grid; place-items: center; font-size: 14px; font-weight: 700; text-decoration: none; flex: none;
+  transition: transform .16s, background .16s;
+}
+.b-kpi:hover .bk-arrow { transform: translate(1px, -1px) scale(1.06); background: #ea580c; color: #ffffff; }
+.b-kpi .kpi-value { font-size: 30px; font-weight: 800; line-height: 1.1; margin-top: 0; color: var(--ink); }
+.b-kpi .kpi-note { margin-top: 6px; font-size: 12px; color: var(--text-muted); }
+
+/* Top Provinces & Depth Card */
+.prov-list { display: flex; flex-direction: column; gap: 10px; }
+.prov-row { display: flex; flex-direction: column; gap: 4px; }
+.prov-meta { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; }
+.prov-meta b { color: var(--ink); font-weight: 700; }
+.prov-meta span { color: var(--text-muted); font-variant-numeric: tabular-nums; font-weight: 600; }
+.prov-track { height: 8px; border-radius: 999px; background: var(--bar-track-bg); overflow: hidden; }
+.prov-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #10b981, #f97316); }
+.depth-strip {
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 3px;
+}
+.ds-l { display: flex; justify-content: space-between; align-items: baseline; }
+.ds-lbl { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); }
+.ds-val { font-size: 18px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ds-val small { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-left: 3px; }
+.ds-note { font-size: 11.5px; color: var(--text-muted); line-height: 1.35; }
+
+/* Middle Map Card */
+.b-map { padding: 16px 18px 18px; }
+.bc-map-head { margin-bottom: 12px; align-items: center; }
+.b-map .map-wrap {
+  position: relative; order: 0; margin: 0; height: 470px; border-radius: 16px;
+  border: 1px solid var(--border); box-shadow: none; overflow: hidden;
+}
+.b-map #map { border-radius: 16px; }
+.b-map .map-legend { right: 12px; bottom: 24px; padding: 6px 11px; border-radius: 999px; }
+
+/* Capsule Daily Trend Card */
+.b-trend { padding: 18px 20px; }
+.b-trend .trend-head { margin-bottom: 8px; align-items: center; }
+
+/* Right Column: Donut Breakdown + Featured Event + Recent Events */
+.b-donut { padding: 18px 20px; }
+.donut-wrap { display: flex; align-items: center; justify-content: center; margin: 6px 0 12px; }
+.b-donut .bars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 0; }
+.donut-tile {
+  display: flex; flex-direction: column; gap: 2px; padding: 9px 10px; border-radius: 14px;
+  background: var(--surface-2); border: 1.5px solid transparent; cursor: pointer; text-align: left;
+  transition: border-color .15s, background .15s, transform .14s;
+}
+.donut-tile:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.donut-tile.active { border-color: #ea580c; background: #fff7ed; }
+:root[data-theme="dark"] .donut-tile.active { background: rgba(249, 115, 22, .14); }
+.donut-tile.dim { opacity: .45; }
+.dt-head { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
+.dt-head i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.dt-pct { font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.dt-cnt { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* Compact Featured Event + Radar Card in Right Bento Column */
+.bento-right .featured {
+  padding: 16px 18px; border-radius: 22px; gap: 11px;
+  box-shadow: var(--bento-shadow); border-top: 3.5px solid #f97316;
+}
+.bento-right .f-body { grid-template-columns: 1fr; gap: 10px; }
+.bento-right .f-hero .mag-big { font-size: 26px; }
+.bento-right .f-title { font-size: 16.5px; }
+.bento-right .f-addr { font-size: 12px; margin-bottom: 8px; }
+.bento-right .f-meta { padding: 9px 11px; gap: 7px 10px; }
+.bento-right .f-meta .mv { font-size: 12px; }
+.bento-right .visual { width: 100%; height: 158px; min-height: 158px; border-radius: 14px; }
+.bento-right .featured .near { padding: 9px 12px; }
+.bento-right .featured .near .nm { font-size: 14px; }
+.bento-right .featured .near .dist b { font-size: 19px; }
+.bento-right .btn-dark, .bento-right .btn-out { height: 36px; font-size: 13px; border-radius: 999px; }
+
+/* Recent Events Bento Card */
+.bento-col .rail-card { padding: 16px 18px; border-radius: 22px; box-shadow: var(--bento-shadow); }
+.bento-col .rail { max-height: 250px; overflow-y: auto; padding-right: 2px; }
+.bento-col .erow { padding: 8px 6px; gap: 8px; grid-template-columns: 40px minmax(0, 1fr) auto; }
+.bento-col .erow .mg-pill { height: 24px; min-width: 38px; font-size: 12px; padding: 0 6px; }
+.bento-col .erow .l { font-size: 12.5px; }
+.bento-col .erow .s { font-size: 11px; }
+.bento-col .ag { font-size: 11px; padding: 2px 6px; }
+
+/* Bottom Row: Timeline + Table */
+.bento-bottom { display: flex; flex-direction: column; gap: 16px; }
+.b-table .btn-out { border-radius: 999px; height: 36px; }
+.bento-foot { text-align: center; font-size: 12.5px; color: var(--text-muted); padding: 4px 0 8px; }
+.bento-foot a { color: var(--ink); font-weight: 600; }
+
+/* Responsive Bento Breakpoints */
+@media (max-width: 1280px) {
+  .bento-grid { grid-template-columns: 250px minmax(0, 1fr); }
+  .bento-right { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+}
+@media (max-width: 960px) {
+  .bento-shell { padding: 10px 12px 24px; }
+  .bento-nav { border-radius: 20px; padding: 10px 14px; }
+  .bento-pills { display: none !important; }
+  .bento-grid { grid-template-columns: 1fr; }
+  .bento-left { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .b-prov { grid-column: 1 / -1; }
+  .bento-right { grid-template-columns: 1fr; }
+  .b-map .map-wrap { height: 400px; }
+}
+@media (max-width: 600px) {
+  .bento-left { grid-template-columns: 1fr; }
+  .bs-controls .search { width: 100%; }
+}
 </style>
 </head>
 <body>
-<aside class="wd-side" aria-label="เมนูหลัก">
-  <div class="side-brand">
-    <button type="button" class="hamb" id="btn-menu" aria-label="ย่อหรือขยายเมนู" title="ย่อ/ขยายเมนู"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <span class="brand-w"><span class="logo-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg></span><span class="logo-t">Quake<b>Dash</b></span></span>
-  </div>
-  <nav class="side-nav">
-    <a class="nav-item" href="https://nawakonnakhonchai-wq.github.io/index.html" title="กลับหน้าหลัก Main Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span class="lbl-t">กลับหน้าหลัก</span></a>
-    <div class="nav-h">แดชบอร์ด</div>
-    <a class="nav-item on" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span class="lbl-t">แผนที่แผ่นดินไหว</span></a>
-    <a class="nav-item" href="#overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="lbl-t">ภาพรวม</span></a>
-    <div class="nav-h">วิเคราะห์ & ข้อมูล</div>
-    <a class="nav-item" href="#trendSec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg><span class="lbl-t">แนวโน้ม</span></a>
-    <a class="nav-item" href="#listSec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/></svg><span class="lbl-t">รายการแผ่นดินไหว</span></a>
-  </nav>
-</aside>
-<div class="app">
-  <header class="nav hz-head" id="sitBar" aria-label="ส่วนหัวและสรุปสถานการณ์">
-    <svg class="hz-wave" viewBox="0 0 420 68" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="hzWaveGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#f97316" stop-opacity="0"/>
-          <stop offset="52%" stop-color="#f97316" stop-opacity=".48"/>
-          <stop offset="100%" stop-color="#ef4444" stop-opacity=".14"/>
-        </linearGradient>
-      </defs>
-      <path d="M0 36 L68 36 L80 29 L90 43 L102 12 L114 56 L126 20 L138 46 L150 31 L164 38 L178 36 L248 36 L260 28 L270 44 L280 18 L290 50 L300 31 L312 36 L420 36" fill="none" stroke="url(#hzWaveGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-
-    <div class="hz-left">
-      <a href="https://nawakonnakhonchai-wq.github.io/index.html" class="nav-home" title="กลับหน้าหลัก Main Dashboard" aria-label="กลับหน้าหลัก Main Dashboard"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg><span>หน้าหลัก</span></a>
-      <span class="hz-accent" aria-hidden="true"></span>
-      <div class="hz-info">
-        <div class="hz-title-row">
-          <span class="hz-title">สถานการณ์แผ่นดินไหว</span>
-          <span class="hz-sub">· กรมอุตุนิยมวิทยา</span>
-        </div>
-        <div class="hz-meta" role="status" aria-live="polite">
-          <span class="sit-badge normal" id="sitBadge"><span class="hz-dot"></span>กำลังโหลด</span>
-          <span class="hz-sep" aria-hidden="true">/</span>
-          <div class="sit-text" id="sitText">กำลังโหลดข้อมูลแผ่นดินไหวจากกรมอุตุนิยมวิทยา…</div>
-        </div>
-      </div>
+<div class="bento-shell">
+  <header class="bento-nav" id="sitBar" aria-label="ส่วนหัวและเมนูนำทาง">
+    <div class="bn-left">
+      <span class="brand-w">
+        <span class="logo-mark"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg></span>
+        <span class="logo-t">Quake<b>Dash</b></span>
+      </span>
+      <a href="https://nawakonnakhonchai-wq.github.io/index.html" class="nav-home" title="กลับหน้าหลัก Main Dashboard" aria-label="กลับหน้าหลัก Main Dashboard">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+        <span>EMCC Hub</span>
+      </a>
     </div>
 
-    <div class="nav-links" aria-hidden="true">
-      <a href="#top" class="on">แผนที่</a>
-      <a href="#overview">ภาพรวม</a>
+    <nav class="nav-links bento-pills" aria-label="นำทางภายในหน้า">
+      <a href="#top" class="on">ภาพรวม</a>
+      <a href="#mapCard">แผนที่</a>
       <a href="#trendSec">แนวโน้ม</a>
       <a href="#listSec">รายการ</a>
-    </div>
+    </nav>
 
-    <div class="hz-right">
+    <div class="bn-right">
       <span class="status"><span class="dot-live" id="liveDot"></span><span id="updated">กำลังโหลด…</span></span>
-      <div class="sit-actions" id="sitActions"></div>
-      <div class="hz-tools">
+      <div class="bn-tools">
         <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="สลับธีมขาว/ดำ" title="สลับธีมขาว/ดำ">
           <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
@@ -1018,107 +1257,154 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
         </button>
       </div>
+      <div class="sit-actions" id="sitActions"></div>
     </div>
   </header>
 
-  <section class="filter-bar" aria-label="ค้นหาและตัวกรองข้อมูล">
-    <div class="search" id="searchBox">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="ค้นหาสถานที่ เช่น เชียงใหม่, Myanmar…" aria-label="ค้นหาสถานที่" autocomplete="off">
-      <button class="clear" id="qClear" type="button" aria-label="ล้างคำค้น">✕</button>
+  <section class="bento-sub" id="top" aria-label="สรุปสถานการณ์และตัวกรอง">
+    <div class="bs-left">
+      <div class="bs-title-row">
+        <h1>สถานการณ์แผ่นดินไหว</h1>
+        <span class="bs-sub">· กรมอุตุนิยมวิทยา</span>
+        <span class="sit-badge normal" id="sitBadge"><span class="hz-dot"></span>กำลังโหลด</span>
+      </div>
+      <div class="sit-text" id="sitText" role="status" aria-live="polite">กำลังโหลดข้อมูลแผ่นดินไหวจากกรมอุตุนิยมวิทยา…</div>
     </div>
-    <div class="chips" id="chips"></div>
-    <div class="layer-toggles" id="layerToggles"></div>
+    <div class="bs-controls">
+      <div class="search" id="searchBox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="ค้นหาสถานที่…" aria-label="ค้นหาสถานที่" autocomplete="off">
+        <button class="clear" id="qClear" type="button" aria-label="ล้างคำค้น">✕</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="layer-toggles" id="layerToggles"></div>
+    </div>
   </section>
 
-  <section class="stage" id="top">
-    <div class="map-wrap">
-      <div id="map" role="region" aria-label="แผนที่จุดศูนย์กลางแผ่นดินไหว"></div>
-      <div class="map-tools" aria-label="ควบคุมมุมมองและพื้นหลังแผนที่">
-        <div class="map-seg" id="viewBtns" role="group" aria-label="มุมมองแผนที่">
-          <button type="button" id="btnFocusTH" title="ซูมกลับมาที่ประเทศไทยและพื้นที่ใกล้เคียง">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>โฟกัสไทย
-          </button>
-          <button type="button" id="btnFitAll" title="ซูมออกให้เห็นทุกเหตุการณ์ตามตัวกรอง">ทั้งหมด</button>
+  <main class="bento-grid" id="overview">
+    <!-- LEFT COLUMN: KPI Bento Stack + Top Provinces -->
+    <div class="bento-col bento-left">
+      <div class="bento-card b-kpi" id="kpiTotalCard">
+        <div class="bk-top">
+          <span class="bk-ico ico-orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg></span>
+          <span class="bk-label">จำนวนเหตุการณ์</span>
+          <a class="bk-arrow" href="#listSec" title="ดูรายการทั้งหมด" aria-label="ดูรายการทั้งหมด">↗</a>
         </div>
-        <div class="map-seg" id="baseSwitch" role="group" aria-label="เลือกพื้นหลังแผนที่">
-          <button type="button" data-base="voyager" title="แผนที่ละเอียด (Esri World Topo)">ละเอียด</button>
-          <button type="button" data-base="clean" title="แผนที่เรียบ (Esri Light Gray)">เรียบ</button>
-          <button type="button" data-base="sat" title="ภาพถ่ายดาวเทียม (Esri Imagery)">ดาวเทียม</button>
+        <div class="kpi-value" id="kCount">–</div>
+        <div class="kpi-note" id="kSpan">&nbsp;</div>
+      </div>
+
+      <div class="bento-card b-kpi kpi-click" id="kpiMaxCard" role="button" tabindex="0" title="คลิกเพื่อดูเหตุการณ์ขนาดสูงสุดบนแผนที่">
+        <div class="bk-top">
+          <span class="bk-ico ico-red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <span class="bk-label">ขนาดสูงสุด</span>
+          <span class="bk-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div class="kpi-value" id="kMax">–</div>
+        <div class="kpi-note" id="kMaxLoc">&nbsp;</div>
+      </div>
+
+      <div class="bento-card b-kpi kpi-click" id="kpiThCard" role="button" tabindex="0" title="คลิกเพื่อสลับกรองเฉพาะเหตุการณ์ในประเทศไทย">
+        <div class="bk-top">
+          <span class="bk-ico ico-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
+          <span class="bk-label">เกิดในประเทศไทย</span>
+          <span class="bk-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div class="kpi-value" id="kTh">–</div>
+        <div class="kpi-note" id="kThNote">&nbsp;</div>
+      </div>
+
+      <div class="bento-card b-prov">
+        <div class="bc-head">
+          <div><h3>จังหวัดที่เกิดบ่อย</h3><p class="hint">พื้นที่ในประเทศไทยตามตัวกรอง</p></div>
+        </div>
+        <div class="prov-list" id="provBars"></div>
+        <div class="depth-strip">
+          <div class="ds-l">
+            <span class="ds-lbl">ความลึกเฉลี่ย</span>
+            <span class="ds-val" id="kDepth">–</span>
+          </div>
+          <div class="ds-note" id="kDepthNote">&nbsp;</div>
         </div>
       </div>
-      <div class="map-legend" id="legend"></div>
-    </div>
 
-    <aside class="panel">
-      <div class="featured" id="featured"></div>
-      <div class="rail-card">
+      <section class="bento-card rail-card">
         <div class="rail-head"><h2>เหตุการณ์ล่าสุด</h2><span id="railCount"></span></div>
         <div class="rail" id="rail"></div>
-        <a class="rail-more" id="railMore" href="#listSec" hidden>ดูเหตุการณ์ทั้งหมดใน "รายการเหตุการณ์" <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      </div>
-    </aside>
-  </section>
-
-  <div class="below">
-    <div class="sec-head" id="overview">
-      <div><h2>ภาพรวม</h2><p>สรุปสถิติตามตัวกรองที่เลือกด้านบน</p></div>
-      <div class="scope-bar" id="scopeBar" aria-label="ขอบเขตข้อมูลที่กำลังแสดง"></div>
+        <a class="rail-more" id="railMore" href="#listSec" hidden>ดูเหตุการณ์ทั้งหมดในตาราง <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      </section>
     </div>
-    <section class="kpis">
-      <div class="card dark">
-        <div class="kpi-head"><div class="kpi-label">จำนวนเหตุการณ์</div><span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg></span></div>
-        <div class="kpi-value" id="kCount">–</div><div class="kpi-note" id="kSpan">&nbsp;</div>
-      </div>
-      <div class="card kpi-click" id="kpiMaxCard" role="button" tabindex="0" title="คลิกเพื่อดูเหตุการณ์ขนาดสูงสุดบนแผนที่">
-        <div class="kpi-head"><div class="kpi-label">ขนาดสูงสุด</div><span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg></span></div>
-        <div class="kpi-value" id="kMax">–</div><div class="kpi-note" id="kMaxLoc">&nbsp;</div>
-      </div>
-      <div class="card kpi-click" id="kpiThCard" role="button" tabindex="0" title="คลิกเพื่อสลับกรองเฉพาะเหตุการณ์ในประเทศไทย">
-        <div class="kpi-head"><div class="kpi-label">เกิดในประเทศไทย</div><span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span></div>
-        <div class="kpi-value" id="kTh">–</div><div class="kpi-note" id="kThNote">&nbsp;</div>
-      </div>
-      <div class="card">
-        <div class="kpi-head"><div class="kpi-label">ความลึกเฉลี่ย</div><span class="kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg></span></div>
-        <div class="kpi-value" id="kDepth">–</div><div class="kpi-note" id="kDepthNote">&nbsp;</div>
-      </div>
-    </section>
 
-    <section class="card" id="trendSec">
-      <div class="trend-head">
-        <div><h3 id="trendTitle">จำนวนเหตุการณ์รายวัน</h3><p class="hint" id="trendHint">&nbsp;</p></div>
-        <div class="trend-total" id="trendTotal"></div>
-      </div>
-      <div class="chart-box" id="trBox">
-        <svg id="trend" width="100%" height="220" role="img" aria-label="แผนภูมิแท่งจำนวนเหตุการณ์แผ่นดินไหวตามช่วงเวลา"></svg>
-        <div class="tip" id="tip2"></div>
-      </div>
-    </section>
-
-    <div class="grid2">
-      <section class="card">
-        <h3>ลำดับเวลา</h3>
-        <p class="hint">แต่ละจุดคือหนึ่งเหตุการณ์ แกนตั้งคือขนาด คลิกจุดเพื่อดูบนแผนที่</p>
-        <div class="chart-box" id="tlBox">
-          <svg id="timeline" width="100%" height="200" role="img" aria-label="แผนภูมิลำดับเวลาของเหตุการณ์แผ่นดินไหว"></svg>
-          <div class="tip" id="tip"></div>
+    <!-- MIDDLE COLUMN: Interactive Map + Capsule Daily Trend -->
+    <div class="bento-col bento-mid">
+      <section class="bento-card b-map" id="mapCard">
+        <div class="bc-head bc-map-head">
+          <div><h3>แผนที่จุดศูนย์กลางแผ่นดินไหว</h3><p class="hint">คลิกจุดเพื่อดูรายละเอียด วงรัศมี 100/300 กม. และระยะถึงนิคมฯ กนอ.</p></div>
+          <div class="scope-bar" id="scopeBar" aria-label="ขอบเขตข้อมูลที่กำลังแสดง"></div>
+        </div>
+        <div class="map-wrap">
+          <div id="map" role="region" aria-label="แผนที่จุดศูนย์กลางแผ่นดินไหว"></div>
+          <div class="map-tools" aria-label="ควบคุมมุมมองและพื้นหลังแผนที่">
+            <div class="map-seg" id="viewBtns" role="group" aria-label="มุมมองแผนที่">
+              <button type="button" id="btnFocusTH" title="ซูมกลับมาที่ประเทศไทยและพื้นที่ใกล้เคียง">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>โฟกัสไทย
+              </button>
+              <button type="button" id="btnFitAll" title="ซูมออกให้เห็นทุกเหตุการณ์ตามตัวกรอง">ทั้งหมด</button>
+            </div>
+            <div class="map-seg" id="baseSwitch" role="group" aria-label="เลือกพื้นหลังแผนที่">
+              <button type="button" data-base="voyager" title="แผนที่ละเอียด (Esri World Topo)">ละเอียด</button>
+              <button type="button" data-base="clean" title="แผนที่เรียบ (Esri Light Gray)">เรียบ</button>
+              <button type="button" data-base="sat" title="ภาพถ่ายดาวเทียม (Esri Imagery)">ดาวเทียม</button>
+            </div>
+          </div>
+          <div class="map-legend" id="legend"></div>
         </div>
       </section>
-      <section class="card">
+
+      <section class="bento-card b-trend" id="trendSec">
+        <div class="trend-head">
+          <div><h3 id="trendTitle">จำนวนเหตุการณ์รายวัน</h3><p class="hint" id="trendHint">&nbsp;</p></div>
+          <div class="trend-total" id="trendTotal"></div>
+        </div>
+        <div class="chart-box" id="trBox">
+          <svg id="trend" width="100%" height="230" role="img" aria-label="แผนภูมิแท่งจำนวนเหตุการณ์แผ่นดินไหวตามช่วงเวลา"></svg>
+          <div class="tip" id="tip2"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN: Donut Breakdown + Selected Event + Recent Events -->
+    <div class="bento-col bento-right">
+      <section class="bento-card b-donut">
         <div class="bars-head">
           <div>
-            <h3>จำนวนตามช่วงขนาด</h3>
-            <p class="hint" id="barsHint">คลิกแถบเพื่อกรองเฉพาะช่วงขนาดนั้น</p>
+            <h3>สัดส่วนช่วงขนาด</h3>
+            <p class="hint" id="barsHint">คลิกช่วงเพื่อกรองเฉพาะขนาดนั้น</p>
           </div>
           <button type="button" class="bar-clear" id="barClear" hidden>แสดงทุกช่วง</button>
         </div>
+        <div class="donut-wrap" id="donutBox"></div>
         <div class="bars" id="bars"></div>
       </section>
-    </div>
 
-    <section class="card" id="listSec">
+      <div class="featured" id="featured"></div>
+    </div>
+  </main>
+
+  <section class="bento-bottom">
+    <section class="bento-card b-timeline">
+      <div class="bc-head">
+        <div><h3>ลำดับเวลาและแนวโน้มขนาด</h3><p class="hint">เส้นแนวโน้มขนาดแผ่นดินไหวตามเวลา คลิกจุดเพื่อโฟกัสบนแผนที่</p></div>
+      </div>
+      <div class="chart-box" id="tlBox">
+        <svg id="timeline" width="100%" height="210" role="img" aria-label="แผนภูมิลำดับเวลาของเหตุการณ์แผ่นดินไหว"></svg>
+        <div class="tip" id="tip"></div>
+      </div>
+    </section>
+
+    <section class="bento-card b-table" id="listSec">
       <div class="table-head">
-        <div><h3>รายการเหตุการณ์</h3><p class="hint">คลิกหัวตารางเพื่อเรียงลำดับ คลิกแถวเพื่อดูบนแผนที่</p></div>
+        <div><h3>รายการเหตุการณ์ทั้งหมด</h3><p class="hint">คลิกหัวตารางเพื่อเรียงลำดับ คลิกแถวเพื่อดูบนแผนที่</p></div>
         <button class="btn-out" id="csvBtn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M4 20h16"/></svg>ดาวน์โหลด CSV
         </button>
@@ -1139,13 +1425,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
       </div>
       <div class="more-row" id="moreRow"></div>
     </section>
+  </section>
 
-    <footer>
-      แหล่งข้อมูล: <a href="https://earthquake.tmd.go.th/" target="_blank" rel="noopener">กองเฝ้าระวังแผ่นดินไหว กรมอุตุนิยมวิทยา</a>
-      · <a href="earthquake_history.geojson" target="_blank" rel="noopener">earthquake_history.geojson</a>
-      · <span id="histSpan"></span>
-    </footer>
-  </div>
+  <footer class="bento-foot">
+    แหล่งข้อมูล: <a href="https://earthquake.tmd.go.th/" target="_blank" rel="noopener">กองเฝ้าระวังแผ่นดินไหว กรมอุตุนิยมวิทยา</a>
+    · <a href="earthquake_history.geojson" target="_blank" rel="noopener">earthquake_history.geojson</a>
+    · <span id="histSpan"></span>
+  </footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -1480,7 +1766,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
     const t0 = since(), q = state.q.trim().toLowerCase();
     return state.all.filter(e =>
       (e.time ? +e.time >= t0 : !state.days) && e.mag >= state.minMag &&
-      (opts.ignoreMagClass || state.magClass === null || cls(e.mag) === state.magClass) &&
+      (opts.ignoreMagClass || state.magClass === null || tierOf(e.mag) === state.magClass) &&
       (state.region === "all" || (state.region === "th" ? e.thai : !e.thai)) &&
       (!q || e.loc.toLowerCase().includes(q) || e.cmt.toLowerCase().includes(q)));
   };
@@ -1515,7 +1801,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
     });
     if (state.magClass !== null) {
       hasCustom = true;
-      const c = CLASSES[state.magClass];
+      const c = MAG_TIERS[state.magClass];
       pills.push(`<span class="scope-pill accent">ช่วงขนาด: <b>${c.label} (${c.level})</b></span>`);
     }
     if (state.q.trim()) {
@@ -1592,7 +1878,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
     }).join("");
     if (state.magClass !== null) {
       activeCount++;
-      const c = CLASSES[state.magClass];
+      const c = MAG_TIERS[state.magClass];
       html += `<div class="chip active" role="button" tabindex="0" data-reset="magClass" title="คลิกเพื่อล้างตัวกรองช่วงขนาด">ช่วงขนาด: ${c.label} (${c.level}) <span class="x" data-reset="magClass">${ICON.x}</span></div>`;
     }
     if (state.q.trim()) activeCount++;
@@ -1638,7 +1924,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
       const t1 = since(), t0 = t1 - state.days * 86400e3, q = state.q.trim().toLowerCase();
       const prev = state.all.filter(e =>
         e.time && +e.time >= t0 && +e.time < t1 && e.mag >= state.minMag &&
-        (state.magClass === null || cls(e.mag) === state.magClass) &&
+        (state.magClass === null || tierOf(e.mag) === state.magClass) &&
         (state.region === "all" || (state.region === "th" ? e.thai : !e.thai)) &&
         (!q || e.loc.toLowerCase().includes(q) || e.cmt.toLowerCase().includes(q))).length;
       if (prev > 0) {
@@ -1660,7 +1946,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
     $("kpiThCard")?.classList.toggle("active", state.region === "th");
     const prov = {};
     th.forEach(r => { const m = r.loc.match(/จ\.\s*([^\s(]+)/); if (m) prov[m[1]] = (prov[m[1]] || 0) + 1; });
-    $("kThNote").textContent = th.length ? Object.entries(prov).sort((x, y) => y[1] - x[1]).slice(0, 3).map(([p, c]) => `จ.${p} ${c}`).join(" · ") : "ไม่มีเหตุการณ์ในไทย";
+    const topProv = Object.entries(prov).sort((x, y) => y[1] - x[1]).slice(0, 3);
+    $("kThNote").textContent = th.length ? topProv.map(([p, c]) => `จ.${p} ${c}`).join(" · ") : "ไม่มีเหตุการณ์ในไทย";
+    const pb = $("provBars");
+    if (pb) {
+      if (topProv.length) {
+        const pm = Math.max(1, topProv[0][1]);
+        pb.innerHTML = topProv.map(([p, c]) => `
+          <div class="prov-row">
+            <div class="prov-meta"><b>จ.${esc(p)}</b><span>${c} ครั้ง</span></div>
+            <div class="prov-track"><div class="prov-fill" style="width:${Math.max(10, Math.round(c / pm * 100))}%"></div></div>
+          </div>`).join("");
+      } else {
+        pb.innerHTML = `<div style="font-size:12.5px;color:var(--text-muted);padding:4px 0">ไม่มีเหตุการณ์ในประเทศไทยตามตัวกรอง</div>`;
+      }
+    }
     const avg = rows.length ? rows.reduce((s, r) => s + r.depth, 0) / rows.length : 0;
     $("kDepth").innerHTML = rows.length ? `${avg.toFixed(1)}<small>กม. (${depthLevel(avg)})</small>` : "–";
     $("kDepthNote").textContent = rows.length ? `ตื้น (≤ 10 กม.) ${rows.filter(r => r.depth <= 10).length} ครั้ง · ยิ่งตื้นยิ่งรู้สึกชัด` : " ";
@@ -1908,7 +2208,25 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
     for (let d = Math.ceil((t0 + off) / dayMs) * dayMs - off; d <= t1; d += dayMs * step) {
       s += `<text x="${x(d)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="${muted}">${new Date(d).toLocaleDateString("th-TH", { timeZone: "Asia/Bangkok", day: "numeric", month: "short" })}</text>`;
     }
-    if (!dense) data.forEach(d => { s += `<line x1="${x(+d.time)}" x2="${x(+d.time)}" y1="${y(0)}" y2="${y(d.mag)}" stroke="${colorOf(d.mag)}" stroke-width="2" opacity=".45"/>`; });
+    // เส้นโค้งแนวโน้มขนาดสูงสุดรายวัน (Smooth Gradient Area Curve)
+    const byDay = new Map();
+    data.forEach(d => {
+      const k = Math.floor((+d.time + off) / dayMs);
+      const cur = byDay.get(k);
+      if (!cur || d.mag > cur.mag) byDay.set(k, d);
+    });
+    const pts = [...byDay.entries()].sort((a, b) => a[0] - b[0]).map(([, d]) => [x(+d.time), y(d.mag)]);
+    if (pts.length >= 2) {
+      let pathD = `M${pts[0][0]},${pts[0][1]}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], mx = (x0 + x1) / 2;
+        pathD += ` C${mx},${y0} ${mx},${y1} ${x1},${y1}`;
+      }
+      const areaD = `${pathD} L${pts[pts.length - 1][0]},${y(0)} L${pts[0][0]},${y(0)} Z`;
+      s = `<defs><linearGradient id="tlGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f97316" stop-opacity=".22"/><stop offset="100%" stop-color="#f97316" stop-opacity="0"/></linearGradient></defs>` + s;
+      s += `<path d="${areaD}" fill="url(#tlGrad)"/>`;
+      s += `<path d="${pathD}" fill="none" stroke="#f97316" stroke-width="2.2" stroke-linecap="round"/>`;
+    }
     const sel = selected(rows);
     [...data].sort((a, b) => a.mag - b.mag).forEach(d => {
       const rr = dense ? Math.max(2.8, radiusOf(d.mag) * 0.38) : Math.max(4.5, radiusOf(d.mag) * 0.7);
@@ -1933,11 +2251,17 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
     });
   }
 
+  const MAG_TIERS = [
+    { label: "< 3.0",   level: "เบา",       min: -Infinity, max: 3,        v: "--m2" },
+    { label: "3.0–3.9", level: "เล็กน้อย",  min: 3,         max: 4,        v: "--m4" },
+    { label: "≥ 4.0",   level: "ปานกลาง+",  min: 4,         max: Infinity, v: "--ink" },
+  ];
+  const tierOf = m => m < 3 ? 0 : m < 4 ? 1 : 2;
+
   function renderBars(rows) {
-    const counts = CLASSES.map(() => 0);
-    rows.forEach(r => counts[cls(r.mag)]++);
+    const counts = [0, 0, 0];
+    rows.forEach(r => counts[tierOf(r.mag)]++);
     const total = rows.length || 1;
-    const max = Math.max(1, ...counts);
     const clr = document.getElementById("barClear");
     if (clr) {
       clr.hidden = state.magClass === null;
@@ -1946,29 +2270,55 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
     const hint = document.getElementById("barsHint");
     if (hint) {
       hint.textContent = state.magClass !== null
-        ? `กำลังกรองเฉพาะช่วง ${CLASSES[state.magClass].label} (${CLASSES[state.magClass].level}) — คลิกซ้ำเพื่อยกเลิก`
-        : "คลิกแถบเพื่อกรองเฉพาะช่วงขนาดนั้น";
+        ? `กรองช่วง ${MAG_TIERS[state.magClass].label} (${MAG_TIERS[state.magClass].level}) — คลิกซ้ำเพื่อยกเลิก`
+        : "คลิกช่วงเพื่อกรองเฉพาะขนาดนั้น";
+    }
+    // Thick Rounded-Cap SVG Donut Chart
+    const dBox = document.getElementById("donutBox");
+    if (dBox) {
+      const sz = 148, cx = sz / 2, cy = sz / 2, r = 54, sw = 18, C = 2 * Math.PI * r;
+      let offset = 0;
+      const gapPx = rows.length ? 8 : 0;
+      let segs = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${css("--bar-track-bg")}" stroke-width="${sw}"/>`;
+      if (rows.length) {
+        MAG_TIERS.forEach((t, i) => {
+          if (!counts[i]) return;
+          const frac = counts[i] / total;
+          const len = Math.max(4, frac * C - gapPx);
+          const col = i === 0 ? "#f97316" : i === 1 ? "#dc2626" : css("--ink");
+          const op = state.magClass !== null && state.magClass !== i ? 0.25 : 1;
+          segs += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" opacity="${op}" style="cursor:pointer;transition:opacity .2s" data-tier="${i}"/>`;
+          offset += frac * C;
+        });
+      }
+      dBox.innerHTML = `<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" role="img" aria-label="กราฟโดนัทสัดส่วนขนาดแผ่นดินไหว">
+        ${segs}
+        <text x="${cx}" y="${cy - 3}" text-anchor="middle" font-size="24" font-weight="800" fill="${css("--ink")}">${rows.length.toLocaleString("th-TH")}</text>
+        <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${css("--text-muted")}">เหตุการณ์</text>
+      </svg>`;
+      dBox.querySelectorAll("[data-tier]").forEach(el => {
+        el.addEventListener("click", () => { const i = +el.dataset.tier; state.magClass = state.magClass === i ? null : i; apply(); });
+      });
     }
     const box = document.getElementById("bars");
-    box.innerHTML = CLASSES.map((c, i) => {
+    box.innerHTML = MAG_TIERS.map((t, i) => {
       const pct = rows.length ? Math.round((counts[i] / total) * 100) : 0;
       const isAct = state.magClass === i, isDim = state.magClass !== null && !isAct;
-      return `<div class="bar-row clickable${isAct ? " active" : ""}${isDim ? " dim" : ""}" data-cls="${i}" role="button" tabindex="0" aria-pressed="${isAct}" title="${c.label} (${c.level}): ${counts[i]} ครั้ง (${pct}%) — คลิกเพื่อกรอง">
-        <span class="lab"><b>${c.label}</b><small>${c.level}</small></span>
-        <div class="bar-track"><div class="bar-fill" style="width:${counts[i] / max * 100}%;background:${counts[i] ? css(c.v) : "transparent"}"></div></div>
-        <span class="num">${counts[i]}<small>${pct}%</small></span>
-      </div>`;
+      const col = i === 0 ? "#f97316" : i === 1 ? "#dc2626" : css("--ink");
+      return `<button type="button" class="donut-tile${isAct ? " active" : ""}${isDim ? " dim" : ""}" data-cls="${i}" aria-pressed="${isAct}" title="${t.label} (${t.level}): ${counts[i]} ครั้ง (${pct}%) — คลิกเพื่อกรอง">
+        <span class="dt-head"><i style="background:${col}"></i>${t.label}</span>
+        <span class="dt-pct">${pct}%</span>
+        <span class="dt-cnt">${counts[i]} ครั้ง</span>
+      </button>`;
     }).join("");
-    box.querySelectorAll(".bar-row[data-cls]").forEach(row => {
-      const toggle = () => { const i = +row.dataset.cls; state.magClass = state.magClass === i ? null : i; apply(); };
-      row.addEventListener("click", toggle);
-      row.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); } });
+    box.querySelectorAll(".donut-tile[data-cls]").forEach(row => {
+      row.addEventListener("click", () => { const i = +row.dataset.cls; state.magClass = state.magClass === i ? null : i; apply(); });
     });
   }
 
   function renderTrend(rows) {
     const svg = document.getElementById("trend"), box = document.getElementById("trBox"), tip = document.getElementById("tip2");
-    const W = Math.max(280, box.clientWidth), H = 220, P = { l: 30, r: 8, t: 12, b: 28 };
+    const W = Math.max(280, box.clientWidth), H = 230, P = { l: 30, r: 10, t: 32, b: 28 };
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const off = 7 * 3600e3, DAY = 86400e3, dayIdx = t => Math.floor((+t + off) / DAY);
     const data = rows.filter(r => r.time), now = dayIdx(Date.now());
@@ -1986,24 +2336,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
     const peak = counts.reduce((b, c, i) => c.n > b.n ? { n: c.n, i } : b, { n: 0, i: -1 });
     document.getElementById("trendTotal").innerHTML = data.length ? `เฉลี่ย <b>${avg.toFixed(1)}</b> ครั้ง/วัน${peak.i >= 0 ? ` · สูงสุด <b>${peak.n}</b> ครั้ง (${weekly ? "สัปดาห์ " : ""}${fmtD(lab(peak.i))})` : ""}` : "";
     const yMax = Math.max(4, Math.ceil(Math.max(...counts.map(c => c.n)) / 2) * 2);
-    const iw = W - P.l - P.r, bw = iw / n, gap = Math.min(3, bw * 0.3);
+    const iw = W - P.l - P.r, bw = iw / n;
+    const barW = Math.max(4, Math.min(18, bw * 0.56));
     const y = v => P.t + (1 - v / yMax) * (H - P.t - P.b);
-    const grid = css("--grid"), muted = css("--text-muted"), ink = css("--ink");
+    const grid = css("--grid"), muted = css("--text-muted"), ink = css("--ink"), trackBg = css("--bar-track-bg");
     let s = "";
     for (let k = 0; k <= 4; k++) {
       const v = Math.round(yMax / 4 * k);
       s += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" stroke="${grid}"/>`;
       s += `<text x="${P.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="${muted}">${v}</text>`;
     }
-    const every = Math.max(1, Math.ceil(n / Math.max(3, Math.floor(iw / 70))));
+    const every = Math.max(1, Math.ceil(n / Math.max(3, Math.floor(iw / 74))));
+    const trackH = y(0) - P.t;
     counts.forEach((c, i) => {
-      const x0 = P.l + i * bw + gap / 2, w = Math.max(1, bw - gap), h = y(0) - y(c.n);
+      const cx = P.l + i * bw + bw / 2, x0 = cx - barW / 2, rx = barW / 2;
+      // Full-height soft gray rounded capsule track
+      s += `<rect x="${x0}" y="${P.t}" width="${barW}" height="${trackH}" rx="${rx}" fill="${trackBg}"/>`;
       if (c.n) {
-        const r = Math.min(6, w / 2, h);
-        s += `<path d="M${x0},${y(0)} V${y(c.n) + r} Q${x0},${y(c.n)} ${x0 + r},${y(c.n)} H${x0 + w - r} Q${x0 + w},${y(c.n)} ${x0 + w},${y(c.n) + r} V${y(0)} Z" fill="${i === peak.i ? (css("--bar-peak") || ink) : css("--bar")}"/>`;
+        const bh = Math.max(barW, y(0) - y(c.n)), by = y(0) - bh;
+        s += `<rect x="${x0}" y="${by}" width="${barW}" height="${bh}" rx="${rx}" fill="${i === peak.i ? (css("--bar-peak") || "#ea580c") : css("--bar")}"/>`;
       }
-      s += `<rect class="hit" data-i="${i}" x="${P.l + i * bw}" y="${P.t}" width="${bw}" height="${H - P.t - P.b}" fill="transparent"/>`;
-      if (i % every === 0) s += `<text x="${P.l + i * bw + bw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="${muted}">${fmtD(lab(i))}</text>`;
+      s += `<rect class="hit" data-i="${i}" x="${P.l + i * bw}" y="${P.t}" width="${bw}" height="${trackH}" fill="transparent" style="cursor:pointer"/>`;
+      if (i % every === 0) s += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="11" fill="${muted}">${fmtD(lab(i))}</text>`;
     });
     if (!data.length) s += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="${muted}" font-size="13">ไม่มีข้อมูลตามตัวกรอง</text>`;
     svg.innerHTML = s;
@@ -2019,20 +2373,29 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
       });
       rc.addEventListener("mouseleave", () => { tip.classList.remove("on"); rc.setAttribute("fill", "transparent"); });
     });
-    // ชี้แท่งสูงสุดด้วยข้อความ (ไม่ใช้สีอย่างเดียว) + เส้นค่าเฉลี่ยอ้างอิง
+    // เส้นค่าเฉลี่ยพร้อมป้ายสีดำทรงแคปซูล (Avg. pill)
     if (data.length) {
       const avgBucket = data.length / Math.max(1, n);
       if (avgBucket > 0 && avgBucket < yMax) {
         const ya = y(avgBucket);
+        const avgTxt = `เฉลี่ย ${avgBucket.toFixed(1)}`;
+        const aw = avgTxt.length * 6.5 + 16;
         svg.insertAdjacentHTML("beforeend",
-          `<line x1="${P.l}" x2="${W - P.r}" y1="${ya}" y2="${ya}" stroke="${css("--m3")}" stroke-width="1.2" stroke-dasharray="4 4" opacity=".7"/>` +
-          `<text x="${P.l + 6}" y="${Math.max(12, ya - 5)}" text-anchor="start" font-size="10.5" font-weight="600" fill="${css("--m3")}" paint-order="stroke" stroke="${css("--surface")}" stroke-width="5">เฉลี่ย ${avgBucket.toFixed(1)}</text>`
+          `<line x1="${P.l}" x2="${W - P.r}" y1="${ya}" y2="${ya}" stroke="${ink}" stroke-width="1.25" stroke-dasharray="4 4" opacity=".48"/>` +
+          `<rect x="${P.l + 4}" y="${ya - 11}" width="${aw}" height="22" rx="11" fill="${ink}"/>` +
+          `<text x="${P.l + 4 + aw / 2}" y="${ya + 3.5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${css("--on-ink")}">${avgTxt}</text>`
         );
       }
     }
+    // ป้ายลอยสีส้มบนแท่งสูงสุด (Peak badge)
     if (peak.i >= 0 && data.length) {
-      const px = P.l + peak.i * bw + bw / 2;
-      svg.insertAdjacentHTML("beforeend", `<text x="${Math.min(W - 20, Math.max(P.l + 16, px))}" y="${Math.max(10, y(peak.n) - 6)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${ink}">${peak.n}</text>`);
+      const px = Math.min(W - 26, Math.max(P.l + 24, P.l + peak.i * bw + bw / 2));
+      const py = Math.max(18, y(peak.n) - 10);
+      const pw = String(peak.n).length * 7.5 + 18;
+      svg.insertAdjacentHTML("beforeend",
+        `<rect x="${px - pw / 2}" y="${py - 16}" width="${pw}" height="22" rx="11" fill="#ea580c"/>` +
+        `<text x="${px}" y="${py - 1.5}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">${peak.n}</text>`
+      );
     }
   }
 
