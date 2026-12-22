@@ -908,8 +908,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, .chip:focus-visible,
   box-shadow: 0 1px 3px rgba(15, 23, 42, .14);
 }
 .erow .mg-pill.dark-txt { color: #111113; }
-.erow.sel { box-shadow: inset 3.5px 0 0 #ea580c; }
-:root:not([data-theme="dark"]) .erow.sel { background: #fff7ed; }
+.erow.sel { box-shadow: inset 0 0 0 1px rgba(249, 115, 22, .34); background: rgba(249, 115, 22, .12); }
+:root:not([data-theme="dark"]) .erow.sel { background: #fff7ed; box-shadow: inset 0 0 0 1px #fed7aa; }
 :root:not([data-theme="dark"]) .erow:hover:not(.sel) { background: #f8fafc; }
 /* Fix white-on-white time pill contrast on selected row */
 .erow:hover .ag:not(.new), .erow.sel .ag:not(.new) { background: var(--surface); border: 1px solid var(--border); color: var(--text-primary); }
