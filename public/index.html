@@ -1193,10 +1193,14 @@ body {
 .dt-pct { font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.15; font-variant-numeric: tabular-nums; }
 .dt-cnt { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
-/* Compact Featured Event + Unified Radar-Estate Card in Right Bento Column */
+/* Compact Featured Event + Unified Radar-Estate Card (Soft Ambient Glow) */
 .bento-right .featured {
   padding: 16px 18px; border-radius: 22px; gap: 12px;
-  box-shadow: var(--bento-shadow); border-top: 3.5px solid #f97316;
+  border: 1px solid var(--border); box-shadow: var(--bento-shadow);
+  background: radial-gradient(120% 55% at 20% 0%, rgba(249, 115, 22, .10) 0%, rgba(255, 255, 255, 0) 68%), var(--surface);
+}
+:root[data-theme="dark"] .bento-right .featured {
+  background: radial-gradient(120% 55% at 20% 0%, rgba(249, 115, 22, .15) 0%, rgba(20, 23, 32, 0) 68%), var(--surface);
 }
 .bento-right .f-top { flex-wrap: nowrap; gap: 8px; }
 .bento-right .f-body { display: block; }
@@ -1206,17 +1210,16 @@ body {
 .bento-right .f-hero .ag { font-size: 11.5px; padding: 3px 9px; flex: none; }
 .bento-right .f-title { font-size: 16.5px; }
 .bento-right .f-addr { font-size: 12.5px; margin-bottom: 10px; }
-.bento-right .f-meta { padding: 10px 12px; gap: 8px 12px; }
+.bento-right .f-meta { padding: 10px 12px; gap: 8px 12px; background: color-mix(in srgb, var(--surface) 88%, var(--surface-2)); }
 .bento-right .f-meta .mv { font-size: 12.5px; }
 
-/* Unified Horizontal Radar + Nearest IEAT Estate Card */
+/* Unified Horizontal Radar + Nearest IEAT Estate Card (clean neutral border, no orange stripe) */
 .near-radar {
   display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 12px;
-  padding: 10px 14px 10px 10px; border-radius: 15px;
+  padding: 10px 14px 10px 10px; border-radius: 16px;
   background: var(--surface-2); border: 1px solid var(--border);
-  box-shadow: inset 3.5px 0 0 #ea580c;
 }
-:root:not([data-theme="dark"]) .near-radar { background: #fffaf5; border-color: #fed7aa; }
+:root:not([data-theme="dark"]) .near-radar { background: #f8f9fb; border-color: #eaedf2; }
 .nr-viz {
   width: 104px; height: 104px; border-radius: 12px; background: var(--surface);
   border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden;
