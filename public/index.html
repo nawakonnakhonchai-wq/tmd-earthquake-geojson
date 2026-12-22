@@ -1163,6 +1163,17 @@ body {
 /* Capsule Daily Trend Card */
 .b-trend { padding: 18px 20px; }
 .b-trend .trend-head { margin-bottom: 8px; align-items: center; }
+.trend-total { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.tr-pill {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 12px; font-weight: 600; color: var(--text-secondary); white-space: nowrap;
+}
+.tr-pill b { font-size: 12.5px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tr-pill.peak { background: #fff7ed; border-color: #fed7aa; color: #9a3412; }
+.tr-pill.peak b { color: #ea580c; }
+:root[data-theme="dark"] .tr-pill.peak { background: rgba(249, 115, 22, .14); border-color: rgba(249, 115, 22, .3); color: #fdba74; }
+:root[data-theme="dark"] .tr-pill.peak b { color: #fb923c; }
 
 /* Right Column: Donut Breakdown + Featured Event + Recent Events */
 .b-donut { padding: 18px 20px; }
@@ -2393,7 +2404,7 @@ body {
 
   function renderTrend(rows) {
     const svg = document.getElementById("trend"), box = document.getElementById("trBox"), tip = document.getElementById("tip2");
-    const W = Math.max(280, box.clientWidth), H = 230, P = { l: 30, r: 10, t: 32, b: 28 };
+    const W = Math.max(300, box.clientWidth), H = 232, P = { l: 30, r: 74, t: 36, b: 28 };
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const off = 7 * 3600e3, DAY = 86400e3, dayIdx = t => Math.floor((+t + off) / DAY);
     const data = rows.filter(r => r.time), now = dayIdx(Date.now());
@@ -2409,15 +2420,22 @@ body {
     document.getElementById("trendHint").textContent = weekly ? "ช่วงเวลายาวกว่า 60 วันจึงรวมเป็นรายสัปดาห์ (เริ่มวันจันทร์)" : "นับตามวันตามเวลาประเทศไทย";
     const avg = data.length / Math.max(1, spanDays);
     const peak = counts.reduce((b, c, i) => c.n > b.n ? { n: c.n, i } : b, { n: 0, i: -1 });
-    document.getElementById("trendTotal").innerHTML = data.length ? `เฉลี่ย <b>${avg.toFixed(1)}</b> ครั้ง/วัน${peak.i >= 0 ? ` · สูงสุด <b>${peak.n}</b> ครั้ง (${weekly ? "สัปดาห์ " : ""}${fmtD(lab(peak.i))})` : ""}` : "";
-    const yMax = Math.max(4, Math.ceil(Math.max(...counts.map(c => c.n)) / 2) * 2);
+    document.getElementById("trendTotal").innerHTML = data.length
+      ? `<span class="tr-pill">เฉลี่ย <b>${avg.toFixed(1)}</b> ครั้ง/วัน</span>${peak.i >= 0 ? `<span class="tr-pill peak">สูงสุด <b>${peak.n}</b> ครั้ง (${weekly ? "สัปดาห์ " : ""}${fmtD(lab(peak.i))})</span>` : ""}`
+      : "";
+    // แกนตั้งแบ่งขั้นเท่ากัน (0, 2, 4, 6, 8, 10 หรือขั้น 5 / 10 / 20 ตามช่วงข้อมูล)
+    const rawMax = Math.max(4, ...counts.map(c => c.n));
+    const yStep = [1, 2, 5, 10, 20, 25, 50, 100].find(st => Math.ceil(rawMax / st) <= 5) || Math.ceil(rawMax / 5);
+    const yMax = Math.ceil(rawMax / yStep) * yStep;
     const iw = W - P.l - P.r, bw = iw / n;
-    const barW = Math.max(4, Math.min(18, bw * 0.56));
+    const barW = Math.max(4, Math.min(16, bw * 0.54));
     const y = v => P.t + (1 - v / yMax) * (H - P.t - P.b);
     const grid = css("--grid"), muted = css("--text-muted"), ink = css("--ink"), trackBg = css("--bar-track-bg");
-    let s = "";
-    for (let k = 0; k <= 4; k++) {
-      const v = Math.round(yMax / 4 * k);
+    let s = `<defs>
+      <linearGradient id="trBarG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb923c"/><stop offset="100%" stop-color="#f97316"/></linearGradient>
+      <linearGradient id="trPeakG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#dc2626"/></linearGradient>
+    </defs>`;
+    for (let v = 0; v <= yMax; v += yStep) {
       s += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" stroke="${grid}"/>`;
       s += `<text x="${P.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="${muted}">${v}</text>`;
     }
@@ -2425,16 +2443,15 @@ body {
     const trackH = y(0) - P.t;
     counts.forEach((c, i) => {
       const cx = P.l + i * bw + bw / 2, x0 = cx - barW / 2, rx = barW / 2;
-      // Full-height soft gray rounded capsule track
       s += `<rect x="${x0}" y="${P.t}" width="${barW}" height="${trackH}" rx="${rx}" fill="${trackBg}"/>`;
       if (c.n) {
         const bh = Math.max(barW, y(0) - y(c.n)), by = y(0) - bh;
-        s += `<rect x="${x0}" y="${by}" width="${barW}" height="${bh}" rx="${rx}" fill="${i === peak.i ? (css("--bar-peak") || "#ea580c") : css("--bar")}"/>`;
+        s += `<rect x="${x0}" y="${by}" width="${barW}" height="${bh}" rx="${rx}" fill="url(#${i === peak.i ? "trPeakG" : "trBarG"})"/>`;
       }
       s += `<rect class="hit" data-i="${i}" x="${P.l + i * bw}" y="${P.t}" width="${bw}" height="${trackH}" fill="transparent" style="cursor:pointer"/>`;
       if (i % every === 0) s += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="11" fill="${muted}">${fmtD(lab(i))}</text>`;
     });
-    if (!data.length) s += `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="${muted}" font-size="13">ไม่มีข้อมูลตามตัวกรอง</text>`;
+    if (!data.length) s += `<text x="${P.l + iw / 2}" y="${H / 2}" text-anchor="middle" fill="${muted}" font-size="13">ไม่มีข้อมูลตามตัวกรอง</text>`;
     svg.innerHTML = s;
     svg.querySelectorAll(".hit").forEach(rc => {
       const i = +rc.dataset.i, c = counts[i];
@@ -2448,28 +2465,31 @@ body {
       });
       rc.addEventListener("mouseleave", () => { tip.classList.remove("on"); rc.setAttribute("fill", "transparent"); });
     });
-    // เส้นค่าเฉลี่ยพร้อมป้ายสีดำทรงแคปซูล (Avg. pill)
+    // เส้นค่าเฉลี่ยพร้อมป้ายสีดำวางชิดขอบขวานอกพื้นที่แท่ง (ไม่บังแท่งกราฟ)
     if (data.length) {
       const avgBucket = data.length / Math.max(1, n);
-      if (avgBucket > 0 && avgBucket < yMax) {
+      if (avgBucket > 0 && avgBucket <= yMax) {
         const ya = y(avgBucket);
         const avgTxt = `เฉลี่ย ${avgBucket.toFixed(1)}`;
-        const aw = avgTxt.length * 6.5 + 16;
+        const aw = 62, ax = W - P.r + 8;
         svg.insertAdjacentHTML("beforeend",
-          `<line x1="${P.l}" x2="${W - P.r}" y1="${ya}" y2="${ya}" stroke="${ink}" stroke-width="1.25" stroke-dasharray="4 4" opacity=".48"/>` +
-          `<rect x="${P.l + 4}" y="${ya - 11}" width="${aw}" height="22" rx="11" fill="${ink}"/>` +
-          `<text x="${P.l + 4 + aw / 2}" y="${ya + 3.5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${css("--on-ink")}">${avgTxt}</text>`
+          `<line x1="${P.l}" x2="${ax - 2}" y1="${ya}" y2="${ya}" stroke="${ink}" stroke-width="1.25" stroke-dasharray="4 4" opacity=".42"/>` +
+          `<polygon points="${ax - 4},${ya} ${ax + 2},${ya - 4} ${ax + 2},${ya + 4}" fill="${ink}"/>` +
+          `<rect x="${ax}" y="${ya - 11}" width="${aw}" height="22" rx="11" fill="${ink}"/>` +
+          `<text x="${ax + aw / 2}" y="${ya + 3.5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${css("--on-ink")}">${avgTxt}</text>`
         );
       }
     }
-    // ป้ายลอยสีส้มบนแท่งสูงสุด (Peak badge)
+    // ป้ายลอยสีส้มพร้อมติ่งชี้ลงบนแท่งสูงสุด
     if (peak.i >= 0 && data.length) {
-      const px = Math.min(W - 26, Math.max(P.l + 24, P.l + peak.i * bw + bw / 2));
-      const py = Math.max(18, y(peak.n) - 10);
+      const px = P.l + peak.i * bw + bw / 2;
+      const py = Math.max(24, y(peak.n) - 6);
       const pw = String(peak.n).length * 7.5 + 18;
+      const rx0 = Math.min(W - P.r - pw / 2, Math.max(P.l + pw / 2, px));
       svg.insertAdjacentHTML("beforeend",
-        `<rect x="${px - pw / 2}" y="${py - 16}" width="${pw}" height="22" rx="11" fill="#ea580c"/>` +
-        `<text x="${px}" y="${py - 1.5}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">${peak.n}</text>`
+        `<polygon points="${px},${py + 1} ${px - 4.5},${py - 5} ${px + 4.5},${py - 5}" fill="#ea580c"/>` +
+        `<rect x="${rx0 - pw / 2}" y="${py - 25}" width="${pw}" height="21" rx="10.5" fill="#ea580c"/>` +
+        `<text x="${rx0}" y="${py - 11}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">${peak.n}</text>`
       );
     }
   }
