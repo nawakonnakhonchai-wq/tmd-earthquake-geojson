@@ -1187,13 +1187,33 @@ body {
 .bento-right .btn-dark, .bento-right .btn-out { height: 36px; font-size: 13px; border-radius: 999px; }
 
 /* Recent Events Bento Card */
-.bento-col .rail-card { padding: 16px 18px; border-radius: 22px; box-shadow: var(--bento-shadow); }
-.bento-col .rail { max-height: 250px; overflow-y: auto; padding-right: 2px; }
-.bento-col .erow { padding: 8px 6px; gap: 8px; grid-template-columns: 40px minmax(0, 1fr) auto; }
-.bento-col .erow .mg-pill { height: 24px; min-width: 38px; font-size: 12px; padding: 0 6px; }
-.bento-col .erow .l { font-size: 12.5px; }
-.bento-col .erow .s { font-size: 11px; }
-.bento-col .ag { font-size: 11px; padding: 2px 6px; }
+.bento-col .rail-card { padding: 15px 16px; border-radius: 22px; box-shadow: var(--bento-shadow); gap: 8px; }
+.bento-col .rail-head { align-items: center; gap: 8px; }
+.bento-col .rail-head h2 { font-size: 15px; font-weight: 800; white-space: nowrap; }
+.bento-col .rail-head span {
+  font-size: 11.5px; font-weight: 700; color: var(--text-muted); white-space: nowrap;
+  padding: 2px 8px; border-radius: 999px; background: var(--surface-2);
+}
+.bento-col .rail { max-height: 280px; overflow-y: auto; padding-right: 4px; margin: 0 -4px; scrollbar-width: thin; }
+.bento-col .erow {
+  display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center;
+  gap: 10px; padding: 9px 8px; border-radius: 12px;
+}
+.bento-col .erow .mg-pill { height: 26px; min-width: 42px; font-size: 12.5px; padding: 0 6px; }
+.bento-col .erow .tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bento-col .erow .l { font-size: 13px; font-weight: 700; line-height: 1.3; }
+.bento-col .erow .s-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  font-size: 11.5px; color: var(--text-muted); line-height: 1.25;
+}
+.bento-col .erow .s-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.bento-col .erow .s-ago { flex: none; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+.bento-col .erow.sel .s-ago { color: #c2410c; }
+:root[data-theme="dark"] .bento-col .erow.sel .s-ago { color: #fb923c; }
+.bento-col .rail-more {
+  margin-top: 2px; padding: 6px 12px; font-size: 12.5px; white-space: nowrap;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
 
 /* Bottom Row: Timeline + Table */
 .bento-bottom { display: flex; flex-direction: column; gap: 16px; }
@@ -2157,10 +2177,10 @@ body {
   function renderRail(rows) {
     const rail = document.getElementById("rail");
     const items = rows.slice(0, RECENT), sel = selected(rows);
-    document.getElementById("railCount").textContent = rows.length ? `ล่าสุด ${Math.min(RECENT, rows.length)} จาก ${rows.length.toLocaleString("th-TH")} เหตุการณ์` : "";
+    document.getElementById("railCount").textContent = rows.length ? `${Math.min(RECENT, rows.length)} / ${rows.length.toLocaleString("th-TH")}` : "";
     const more = document.getElementById("railMore");
     more.hidden = rows.length <= RECENT;
-    if (rows.length > RECENT) more.innerHTML = `ดูครบทั้ง ${rows.length.toLocaleString("th-TH")} เหตุการณ์ในตารางด้านล่าง <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>`;
+    if (rows.length > RECENT) more.innerHTML = `ดูทั้งหมด ${rows.length.toLocaleString("th-TH")} เหตุการณ์ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>`;
     if (!items.length) { rail.innerHTML = `<div class="empty">ไม่มีข้อมูล</div>`; return; }
     rail.innerHTML = items.map(e => {
       const bg = colorOf(e.mag);
@@ -2170,9 +2190,11 @@ body {
         <span class="mg-pill${darkTxt ? " dark-txt" : ""}" style="background:${bg}">${e.mag.toFixed(1)}</span>
         <span class="tx">
           <div class="l">${esc(splitLoc(e.loc).th)}${e.thai ? '<span class="th">ไทย</span>' : ""}</div>
-          <div class="s">${e.time ? fmtDate(e.time) : "-"} · ลึก ${e.depth} กม.</div>
+          <div class="s-row">
+            <span class="s-meta">${e.time ? fmtDate(e.time) : "-"} · ลึก ${e.depth} กม.</span>
+            ${e.time ? `<span class="s-ago" title="${fmtFull(e.time)}">${agoShort(e.time)}</span>` : ""}
+          </div>
         </span>
-        ${e.time ? `<span class="ag${Date.now() - e.time < 3600e3 ? " new" : ""}" title="${fmtFull(e.time)}">${ICON.clock}${agoShort(e.time)}ที่แล้ว</span>` : ""}
       </button>`;
     }).join("");
     rail.querySelectorAll(".erow").forEach(b => b.addEventListener("click", () => select(state.all[+b.dataset.id], true)));
