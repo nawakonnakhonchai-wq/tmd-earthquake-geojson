@@ -1265,10 +1265,9 @@ body {
     <div class="bs-left">
       <div class="bs-title-row">
         <h1>สถานการณ์แผ่นดินไหว</h1>
-        <span class="bs-sub">· กรมอุตุนิยมวิทยา</span>
         <span class="sit-badge normal" id="sitBadge"><span class="hz-dot"></span>กำลังโหลด</span>
       </div>
-      <div class="sit-text" id="sitText" role="status" aria-live="polite">กำลังโหลดข้อมูลแผ่นดินไหวจากกรมอุตุนิยมวิทยา…</div>
+      <div class="sit-text" id="sitText" role="status" aria-live="polite">กำลังโหลดข้อมูล…</div>
     </div>
     <div class="bs-controls">
       <div class="search" id="searchBox">
@@ -1838,8 +1837,7 @@ body {
     badge.className = `sit-badge ${level}`;
     badge.innerHTML = `<span class="hz-dot"></span>${label}`;
     if (recent24.length && top) {
-      const th24 = recent24.filter(e => e.thai).length;
-      text.innerHTML = `24 ชม. <b>${recent24.length} ครั้ง</b>${th24 ? ` (ในไทย ${th24})` : ""} · สูงสุด <b class="hz-mag">M ${top.mag.toFixed(1)}</b> ${esc(shortPlace(top.loc))}${nearTop ? ` · นิคมฯ ${esc(nearTop.name)} ${fmtKm(nearTop.d)} กม.` : ""}`;
+      text.innerHTML = `24 ชม. ล่าสุด <b>${recent24.length} ครั้ง</b> · สูงสุด <b class="hz-mag">M ${top.mag.toFixed(1)}</b> (${esc(shortPlace(top.loc))})`;
       act.innerHTML = `<button type="button" class="sit-btn" id="sitJump">ดูเหตุการณ์สูงสุด →</button>`;
       document.getElementById("sitJump").onclick = () => {
         if (state.days && state.days < 1) state.days = 1;
