@@ -1193,21 +1193,47 @@ body {
 .dt-pct { font-size: 18px; font-weight: 800; color: var(--ink); line-height: 1.15; font-variant-numeric: tabular-nums; }
 .dt-cnt { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
-/* Compact Featured Event + Radar Card in Right Bento Column */
+/* Compact Featured Event + Unified Radar-Estate Card in Right Bento Column */
 .bento-right .featured {
-  padding: 16px 18px; border-radius: 22px; gap: 11px;
+  padding: 16px 18px; border-radius: 22px; gap: 12px;
   box-shadow: var(--bento-shadow); border-top: 3.5px solid #f97316;
 }
-.bento-right .f-body { grid-template-columns: 1fr; gap: 10px; }
-.bento-right .f-hero .mag-big { font-size: 26px; }
+.bento-right .f-top { flex-wrap: nowrap; gap: 8px; }
+.bento-right .f-body { display: block; }
+.bento-right .f-hero { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
+.bento-right .f-hero-l { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.bento-right .f-hero .mag-big { font-size: 27px; line-height: 1; }
+.bento-right .f-hero .ag { font-size: 11.5px; padding: 3px 9px; flex: none; }
 .bento-right .f-title { font-size: 16.5px; }
-.bento-right .f-addr { font-size: 12px; margin-bottom: 8px; }
-.bento-right .f-meta { padding: 9px 11px; gap: 7px 10px; }
-.bento-right .f-meta .mv { font-size: 12px; }
-.bento-right .visual { width: 100%; height: 158px; min-height: 158px; border-radius: 14px; }
-.bento-right .featured .near { padding: 9px 12px; }
-.bento-right .featured .near .nm { font-size: 14px; }
-.bento-right .featured .near .dist b { font-size: 19px; }
+.bento-right .f-addr { font-size: 12.5px; margin-bottom: 10px; }
+.bento-right .f-meta { padding: 10px 12px; gap: 8px 12px; }
+.bento-right .f-meta .mv { font-size: 12.5px; }
+
+/* Unified Horizontal Radar + Nearest IEAT Estate Card */
+.near-radar {
+  display: grid; grid-template-columns: 104px minmax(0, 1fr); align-items: center; gap: 12px;
+  padding: 10px 14px 10px 10px; border-radius: 15px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  box-shadow: inset 3.5px 0 0 #ea580c;
+}
+:root:not([data-theme="dark"]) .near-radar { background: #fffaf5; border-color: #fed7aa; }
+.nr-viz {
+  width: 104px; height: 104px; border-radius: 12px; background: var(--surface);
+  border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden;
+}
+.nr-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.nr-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.nr-k { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+.nr-dir {
+  font-size: 10.5px; font-weight: 700; color: #c2410c; background: rgba(249, 115, 22, .12);
+  padding: 1px 7px; border-radius: 999px; white-space: nowrap;
+}
+:root[data-theme="dark"] .nr-dir { color: #fdba74; background: rgba(249, 115, 22, .18); }
+.nr-nm { font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+.nr-op { font-size: 11.5px; color: var(--text-secondary); line-height: 1.3; }
+.nr-dist { display: flex; align-items: baseline; gap: 5px; margin-top: 4px; }
+.nr-dist b { font-size: 21px; font-weight: 800; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+.nr-dist small { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
 .bento-right .btn-dark, .bento-right .btn-out { height: 36px; font-size: 13px; border-radius: 999px; }
 
 /* Recent Events Bento Card */
@@ -1591,39 +1617,34 @@ body {
     const deg = ((rad * 180 / Math.PI) % 360 + 360) % 360;
     return dirs[Math.round(deg / 45) % 8];
   };
-  // วงระยะทางรอบจุดศูนย์กลาง + นิคมฯ ที่ใกล้ที่สุดวางตามทิศและระยะจริง (วาดเป็นพิกเซลตามขนาดกล่องจริง)
+  // วงเรดาร์กะทัดรัด (104x104) แสดงทิศทางและระยะจากจุดศูนย์กลางถึงนิคมฯ ใกล้สุด
   const distanceViz = (e, n, w, h) => {
-    if (!n || !w || !h) return ripple(e.mag, w || 200, h || 200);
+    if (!n || !w || !h) return ripple(e.mag, w || 104, h || 104);
     const isDark = document.documentElement.dataset.theme === "dark";
-    const ink = css("--ink"), muted = css("--text-muted"), surf = css("--surface"), ring = css("--ring");
-    const ringCol = isDark ? "rgba(249,115,22,.28)" : "rgba(234,88,12,.24)";
-    const haloBg = isDark ? "rgba(249,115,22,.12)" : "rgba(255,237,213,.55)";
-    const top = 26, bottom = 32, cx = w / 2, cy = (top + h - bottom) / 2;
-    const R = Math.max(38, Math.min(w / 2 - 18, cy - top, h - bottom - cy));
-    const step = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000].find(st => Math.ceil(n.d / st) <= 4) || 5000;
+    const ink = css("--ink"), surf = css("--surface"), ring = css("--ring");
+    const ringCol = isDark ? "rgba(249,115,22,.3)" : "rgba(234,88,12,.25)";
+    const haloBg = isDark ? "rgba(249,115,22,.16)" : "rgba(255,237,213,.7)";
+    const cx = w / 2, cy = h / 2 + 4;
+    const R = Math.max(26, Math.min(w, h) / 2 - 14);
+    const step = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000].find(st => Math.ceil(n.d / st) <= 3) || 5000;
     const k = Math.max(2, Math.ceil(n.d / step)), ppk = R / (k * step);
-    const th = bearing(e.lat, e.lon, n.lat, n.lon), rr = n.d * ppk;
+    const th = bearing(e.lat, e.lon, n.lat, n.lon), rr = Math.min(R, n.d * ppk);
     const ex = cx + rr * Math.sin(th), ey = cy - rr * Math.cos(th);
-    const opp = th + Math.PI;
     const gid = `rg_${e.id}`;
-    let s = `<svg class="ripple" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="ระยะจากจุดศูนย์กลางถึงนิคมฯ ${esc(n.name)} ประมาณ ${fmtKm(n.d)} กม.">`;
-    s += `<defs><radialGradient id="${gid}" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f97316" stop-opacity="${isDark ? ".24" : ".22"}"/><stop offset="60%" stop-color="#fb923c" stop-opacity="${isDark ? ".08" : ".09"}"/><stop offset="100%" stop-color="#fb923c" stop-opacity="0"/></radialGradient></defs>`;
+    let s = `<svg class="ripple" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="ทิศทางถึงนิคมฯ ${esc(n.name)} ประมาณ ${fmtKm(n.d)} กม.">`;
+    s += `<defs><radialGradient id="${gid}" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f97316" stop-opacity="${isDark ? ".26" : ".24"}"/><stop offset="65%" stop-color="#fb923c" stop-opacity="${isDark ? ".08" : ".09"}"/><stop offset="100%" stop-color="#fb923c" stop-opacity="0"/></radialGradient></defs>`;
     s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#${gid})"/>`;
-    s += `<text x="${cx}" y="${Math.max(13, cy - R - 6)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ea580c" letter-spacing=".04em">${(step * k).toLocaleString("th-TH")} กม.</text>`;
+    s += `<text x="${cx}" y="11" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ea580c">${(step * k).toLocaleString("th-TH")} กม.</text>`;
     for (let i = k; i >= 1; i--) {
       const ri = R * i / k;
-      s += `<circle cx="${cx}" cy="${cy}" r="${ri}" fill="none" stroke="${ringCol}" stroke-width="${i === k ? 1.25 : 1}" ${i === k ? "" : 'stroke-dasharray="3 3"'}/>`;
+      s += `<circle cx="${cx}" cy="${cy}" r="${ri}" fill="none" stroke="${ringCol}" stroke-width="${i === k ? 1.2 : 0.9}" ${i === k ? "" : 'stroke-dasharray="2.5 2.5"'}/>`;
     }
-    // เส้นแกน N-S / E-W บางๆ
-    s += `<line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}" stroke="${ringCol}" stroke-width=".75" opacity=".55"/>`;
-    s += `<line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="${ringCol}" stroke-width=".75" opacity=".55"/>`;
-    s += `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="${ink}" stroke-width="1.8" stroke-dasharray="4 3.5" stroke-linecap="round"/>`;
-    s += `<circle cx="${cx}" cy="${cy}" r="11" fill="${haloBg}"/>`;
-    s += `<circle cx="${cx}" cy="${cy}" r="7.5" fill="${colorOf(e.mag)}" stroke="${ring}" stroke-width="2.5"/>`;
-    s += `<rect x="${ex - 5.5}" y="${ey - 5.5}" width="11" height="11" rx="2" transform="rotate(45 ${ex} ${ey})" fill="${ink}" stroke="${surf}" stroke-width="2"/>`;
-    // ชื่อนิคมฯ ด้านล่างวง + ป้ายระยะ
-    const nm = n.name.length > 18 ? n.name.slice(0, 17) + "…" : n.name;
-    s += `<text x="${cx}" y="${h - 14}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${ink}">${esc(nm)} · ${fmtKm(n.d)} กม.</text>`;
+    s += `<line x1="${cx}" y1="${cy - R}" x2="${cx}" y2="${cy + R}" stroke="${ringCol}" stroke-width=".7" opacity=".55"/>`;
+    s += `<line x1="${cx - R}" y1="${cy}" x2="${cx + R}" y2="${cy}" stroke="${ringCol}" stroke-width=".7" opacity=".55"/>`;
+    s += `<line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="${ink}" stroke-width="1.6" stroke-dasharray="3.5 3" stroke-linecap="round"/>`;
+    s += `<circle cx="${cx}" cy="${cy}" r="9" fill="${haloBg}"/>`;
+    s += `<circle cx="${cx}" cy="${cy}" r="6" fill="${colorOf(e.mag)}" stroke="${ring}" stroke-width="2"/>`;
+    s += `<rect x="${ex - 4.5}" y="${ey - 4.5}" width="9" height="9" rx="1.5" transform="rotate(45 ${ex} ${ey})" fill="${ink}" stroke="${surf}" stroke-width="1.8"/>`;
     return s + "</svg>";
   };
 
@@ -2187,20 +2208,21 @@ body {
           <span class="pos" aria-live="polite">${idx + 1} <small>/ ${Math.min(RECENT, rows.length)}</small></span>
           <button type="button" id="nextEv" title="เหตุการณ์เก่ากว่า (→)" aria-label="เหตุการณ์เก่ากว่า"${idx >= Math.min(RECENT, rows.length) - 1 ? " disabled" : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
         </div>`;
+    const col = colorOf(e.mag);
     box.innerHTML = `
       <div class="f-top">
-        <div class="f-top-l">
-          <span class="f-tag">${isLatest ? "ล่าสุด" : "ที่เลือก"} · ${e.thai ? "ในไทย" : "ต่างประเทศ"}</span>
-          ${e.time ? `<span class="ag${Date.now() - e.time < 3600e3 ? " new" : ""}" title="${fmtFull(e.time)}">${ICON.clock}${ago(e.time)}</span>` : ""}
-        </div>
+        <span class="f-tag">${isLatest ? "ล่าสุด" : "ที่เลือก"} · ${e.thai ? "ในไทย" : "ต่างประเทศ"}</span>
         ${stepperHtml}
       </div>
 
       <div class="f-body">
         <div class="f-main">
           <div class="f-hero">
-            <span class="mag-big">M ${e.mag.toFixed(1)}</span>
-            <span class="sev-pill"><i style="background:${colorOf(e.mag)}"></i>${mi.level}</span>
+            <div class="f-hero-l">
+              <span class="mag-big">M ${e.mag.toFixed(1)}</span>
+              <span class="sev-pill" style="background:color-mix(in srgb, ${col} 13%, transparent);border-color:color-mix(in srgb, ${col} 35%, transparent);color:${col}"><i style="background:${col}"></i>${mi.level}</span>
+            </div>
+            ${e.time ? `<span class="ag${Date.now() - e.time < 3600e3 ? " new" : ""}" title="${fmtFull(e.time)}">${ICON.clock}${ago(e.time)}</span>` : ""}
           </div>
           <div class="f-title">${esc(l.th)}</div>
           <p class="f-addr">${esc(e.cmt || l.en || "-")}</p>
@@ -2211,23 +2233,24 @@ body {
             <div><div class="mk">พิกัด (Lat, Lon)</div><button class="coord-btn" type="button" id="copyBtn" title="คลิกเพื่อคัดลอกพิกัด"><span>${coordStr}</span>${ICON.copy}</button></div>
           </div>
         </div>
-        <div class="visual" title="${dirTxt ? `ทิศทางไปยังนิคมฯ ใกล้สุด: ${dirTxt}` : "วงระยะทาง"}">
-          <div class="vis-cap-dir">${dirTxt || "ทิศทางนิคมฯ"}</div>
-        </div>
       </div>
 
-      ${near ? `<div class="near" title="ระยะตรงจากจุดศูนย์กลางแผ่นดินไหวถึงนิคมฯ">
-        <span class="ico" aria-hidden="true">${ICON.factory}</span>
-        <div style="min-width:0"><div class="k">นิคมฯ ที่ใกล้ที่สุด</div><div class="nm">${esc(near.name)}</div>${near.ops ? `<div class="op">${esc(near.ops)}</div>` : ""}</div>
-        <div class="dist"><div class="k">ห่างประมาณ</div><b>${fmtKm(near.d)}<small>กม.</small></b></div>
+      ${near ? `<div class="near-radar" title="ระยะตรงและทิศทางจากจุดศูนย์กลางแผ่นดินไหวถึงนิคมฯ">
+        <div class="nr-viz" id="nrViz"></div>
+        <div class="nr-info">
+          <div class="nr-head"><span class="nr-k">นิคมฯ ที่ใกล้ที่สุด</span>${dirTxt ? `<span class="nr-dir">${dirTxt}</span>` : ""}</div>
+          <div class="nr-nm">${esc(near.name)}</div>
+          ${near.ops ? `<div class="nr-op">${esc(near.ops)}</div>` : ""}
+          <div class="nr-dist"><b>${fmtKm(near.d)}</b><small>กม. (ระยะตรง)</small></div>
+        </div>
       </div>` : ""}
 
       <div class="f-actions">
         <button class="btn-dark" type="button" id="flyBtn">ดูบนแผนที่ →</button>
         <a class="btn-out" href="https://earthquake.tmd.go.th/" target="_blank" rel="noopener" title="เปิดเว็บกรมอุตุนิยมวิทยา">กรมอุตุฯ${ICON.ext}</a>
       </div>`;
-    const vis = box.querySelector(".visual");
-    vis.insertAdjacentHTML("afterbegin", distanceViz(e, near, vis.clientWidth || 184, vis.clientHeight || 196));
+    const vis = box.querySelector("#nrViz");
+    if (vis) vis.innerHTML = distanceViz(e, near, 104, 104);
     const on = (id, fn) => { const b = document.getElementById(id); if (b) b.onclick = fn; };
     on("prevEv", () => step(-1));
     on("nextEv", () => step(1));
