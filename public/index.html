@@ -1116,8 +1116,21 @@ body {
   transition: transform .16s, background .16s;
 }
 .b-kpi:hover .bk-arrow { transform: translate(1px, -1px) scale(1.06); background: #ea580c; color: #ffffff; }
-.b-kpi .kpi-value { font-size: 30px; font-weight: 800; line-height: 1.1; margin-top: 0; color: var(--ink); }
+.kpi-main { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 36px; }
+.kpi-viz { flex: none; display: flex; align-items: center; }
+.b-kpi .kpi-value { font-size: 28px; font-weight: 800; line-height: 1.1; margin-top: 0; color: var(--ink); display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 2px; }
 .b-kpi .kpi-note { margin-top: 6px; font-size: 12px; color: var(--text-muted); }
+.kpi-mag-val { color: #b91c1c; }
+:root[data-theme="dark"] .kpi-mag-val { color: #f87171; }
+.kpi-pill {
+  display: inline-flex; align-items: center; font-size: 11px; font-weight: 700;
+  padding: 2px 8px; border-radius: 999px; margin-left: 5px; vertical-align: 2px; letter-spacing: 0; white-space: nowrap;
+}
+.kpi-pill.sev { background: var(--danger-bg); color: var(--danger); }
+.kpi-pill.sev-warn { background: var(--warn-bg); color: var(--warn); }
+.kpi-pill.pct { background: var(--good-bg); color: var(--good); }
+.kpi-meter { display: inline-flex; align-items: center; gap: 3px; }
+.kpi-meter i { width: 10px; height: 4.5px; border-radius: 999px; background: var(--bar-track-bg); display: block; }
 
 /* Top Provinces & Depth Card */
 .prov-list { display: flex; flex-direction: column; gap: 10px; }
@@ -1309,7 +1322,10 @@ body {
           <span class="bk-label">จำนวนเหตุการณ์</span>
           <a class="bk-arrow" href="#listSec" title="ดูรายการทั้งหมด" aria-label="ดูรายการทั้งหมด">↗</a>
         </div>
-        <div class="kpi-value" id="kCount">–</div>
+        <div class="kpi-main">
+          <div class="kpi-value" id="kCount">–</div>
+          <div class="kpi-viz" id="kSpark" aria-hidden="true"></div>
+        </div>
         <div class="kpi-note" id="kSpan">&nbsp;</div>
       </div>
 
@@ -1319,7 +1335,10 @@ body {
           <span class="bk-label">ขนาดสูงสุด</span>
           <span class="bk-arrow" aria-hidden="true">↗</span>
         </div>
-        <div class="kpi-value" id="kMax">–</div>
+        <div class="kpi-main">
+          <div class="kpi-value" id="kMax">–</div>
+          <div class="kpi-viz" id="kMeter" aria-hidden="true"></div>
+        </div>
         <div class="kpi-note" id="kMaxLoc">&nbsp;</div>
       </div>
 
@@ -1329,7 +1348,10 @@ body {
           <span class="bk-label">เกิดในประเทศไทย</span>
           <span class="bk-arrow" aria-hidden="true">↗</span>
         </div>
-        <div class="kpi-value" id="kTh">–</div>
+        <div class="kpi-main">
+          <div class="kpi-value" id="kTh">–</div>
+          <div class="kpi-viz" id="kRing" aria-hidden="true"></div>
+        </div>
         <div class="kpi-note" id="kThNote">&nbsp;</div>
       </div>
 
@@ -1952,20 +1974,53 @@ body {
       }
     }
     $("kCount").innerHTML = `${rows.length.toLocaleString("th-TH")}<small>ครั้ง</small>${deltaHtml}`;
+    // Mini sparkline (last 10 daily buckets)
+    const spEl = $("kSpark");
+    if (spEl) {
+      const off = 7 * 3600e3, DAY = 86400e3, nowD = Math.floor((Date.now() + off) / DAY);
+      const bins = Array(10).fill(0);
+      rows.forEach(r => { if (r.time) { const idx = 9 - (nowD - Math.floor((+r.time + off) / DAY)); if (idx >= 0 && idx < 10) bins[idx]++; } });
+      const bm = Math.max(1, ...bins), sw = 58, sh = 24;
+      const pts = bins.map((v, i) => [2 + i * (sw - 4) / 9, sh - 3 - (v / bm) * (sh - 6)]);
+      let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], mx = ((x0 + x1) / 2).toFixed(1);
+        d += ` C${mx},${y0.toFixed(1)} ${mx},${y1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`;
+      }
+      const area = `${d} L${pts[9][0].toFixed(1)},${sh} L${pts[0][0].toFixed(1)},${sh} Z`;
+      spEl.innerHTML = `<svg width="${sw}" height="${sh}" viewBox="0 0 ${sw} ${sh}"><defs><linearGradient id="spG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f97316" stop-opacity=".28"/><stop offset="100%" stop-color="#f97316" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#spG)"/><path d="${d}" fill="none" stroke="#f97316" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+    }
     const times = rows.map(r => r.time).filter(Boolean).sort((a, b) => a - b);
     $("kSpan").textContent = times.length ? `${fmtDate(times[0])} – ${fmtDate(times[times.length - 1])}` : "ไม่มีข้อมูล";
     const max = rows.reduce((m, r) => (!m || r.mag > m.mag ? r : m), null);
     state.maxEvent = max;
-    $("kMax").innerHTML = max ? `${max.mag.toFixed(1)}<small>${magInfo(max.mag).level}</small>` : "–";
+    if (max) {
+      const mi = magInfo(max.mag), sevCls = max.mag >= 4 ? "sev" : "sev-warn";
+      $("kMax").innerHTML = `<span class="${max.mag >= 4 ? "kpi-mag-val" : ""}">M ${max.mag.toFixed(1)}</span><span class="kpi-pill ${sevCls}">${mi.level}</span>`;
+      const mt = $("kMeter");
+      if (mt) {
+        const lvl = cls(max.mag);
+        mt.innerHTML = `<div class="kpi-meter">${CLASSES.map((c, i) => `<i style="${i <= lvl ? `background:${css(c.v)}` : ""}"></i>`).join("")}</div>`;
+      }
+    } else {
+      $("kMax").textContent = "–";
+      if ($("kMeter")) $("kMeter").innerHTML = "";
+    }
     $("kMaxLoc").textContent = max ? splitLoc(max.loc).th : " ";
     const th = rows.filter(r => r.thai);
     const thPct = rows.length ? Math.round((th.length / rows.length) * 100) : 0;
-    $("kTh").innerHTML = `${th.length.toLocaleString("th-TH")}<small>ครั้ง${rows.length ? ` (${thPct}%)` : ""}</small>`;
+    $("kTh").innerHTML = `${th.length.toLocaleString("th-TH")}<small>ครั้ง</small>${rows.length ? `<span class="kpi-pill pct">${thPct}%</span>` : ""}`;
+    const rg = $("kRing");
+    if (rg) {
+      const rr = 11, C = 2 * Math.PI * rr, dash = (thPct / 100) * C;
+      rg.innerHTML = `<svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="14" r="${rr}" fill="none" stroke="${css("--bar-track-bg")}" stroke-width="3.5"/><circle cx="14" cy="14" r="${rr}" fill="none" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 14 14)"/></svg>`;
+    }
     $("kpiThCard")?.classList.toggle("active", state.region === "th");
     const prov = {};
     th.forEach(r => { const m = r.loc.match(/จ\.\s*([^\s(]+)/); if (m) prov[m[1]] = (prov[m[1]] || 0) + 1; });
     const topProv = Object.entries(prov).sort((x, y) => y[1] - x[1]).slice(0, 3);
-    $("kThNote").textContent = th.length ? topProv.map(([p, c]) => `จ.${p} ${c}`).join(" · ") : "ไม่มีเหตุการณ์ในไทย";
+    const maxTh = th.reduce((m, r) => (!m || r.mag > m.mag ? r : m), null);
+    $("kThNote").textContent = maxTh ? `สูงสุดในไทย M ${maxTh.mag.toFixed(1)} · ${shortPlace(maxTh.loc)}` : "ไม่มีเหตุการณ์ในไทย";
     const pb = $("provBars");
     if (pb) {
       if (topProv.length) {
