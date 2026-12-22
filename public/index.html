@@ -1083,9 +1083,13 @@ body {
 .bs-controls .layer-toggles { display: inline-flex; align-items: center; gap: 7px; margin-left: 0; }
 .bs-controls .lt-pill { height: 38px; padding: 0 13px; border-radius: 999px; box-shadow: var(--bento-shadow); }
 
-/* Main 3-Column Bento Grid */
+/* Main Bento Grid: Left KPI/Feed Column + Right Main Area (Top 2-Col + Full-Span Timeline) */
 .bento-grid {
-  display: grid; grid-template-columns: 272px minmax(0, 1.48fr) 348px; gap: 16px; align-items: start;
+  display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: 16px; align-items: start;
+}
+.bento-main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.bento-top-pair {
+  display: grid; grid-template-columns: minmax(0, 1.48fr) 348px; gap: 16px; align-items: start;
 }
 .bento-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .bento-card {
@@ -1276,8 +1280,9 @@ body {
 
 /* Responsive Bento Breakpoints */
 @media (max-width: 1280px) {
-  .bento-grid { grid-template-columns: 250px minmax(0, 1fr); }
-  .bento-right { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .bento-grid { grid-template-columns: 256px minmax(0, 1fr); }
+  .bento-top-pair { grid-template-columns: 1fr; }
+  .bento-right { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 }
 @media (max-width: 960px) {
   .bento-shell { padding: 10px 12px 24px; }
@@ -1285,7 +1290,7 @@ body {
   .bento-pills { display: none !important; }
   .bento-grid { grid-template-columns: 1fr; }
   .bento-left { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .b-prov { grid-column: 1 / -1; }
+  .b-prov, .bento-left .rail-card { grid-column: 1 / -1; }
   .bento-right { grid-template-columns: 1fr; }
   .b-map .map-wrap { height: 400px; }
 }
@@ -1416,73 +1421,78 @@ body {
       </section>
     </div>
 
-    <!-- MIDDLE COLUMN: Interactive Map + Capsule Daily Trend -->
-    <div class="bento-col bento-mid">
-      <section class="bento-card b-map" id="mapCard">
-        <div class="bc-head bc-map-head">
-          <div><h3>แผนที่จุดศูนย์กลางแผ่นดินไหว</h3><p class="hint">คลิกจุดเพื่อดูรายละเอียด วงรัศมี 100/300 กม. และระยะถึงนิคมฯ กนอ.</p></div>
-          <div class="scope-bar" id="scopeBar" aria-label="ขอบเขตข้อมูลที่กำลังแสดง"></div>
-        </div>
-        <div class="map-wrap">
-          <div id="map" role="region" aria-label="แผนที่จุดศูนย์กลางแผ่นดินไหว"></div>
-          <div class="map-tools" aria-label="ควบคุมมุมมองและพื้นหลังแผนที่">
-            <div class="map-seg" id="viewBtns" role="group" aria-label="มุมมองแผนที่">
-              <button type="button" id="btnFocusTH" title="ซูมกลับมาที่ประเทศไทยและพื้นที่ใกล้เคียง">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>โฟกัสไทย
-              </button>
-              <button type="button" id="btnFitAll" title="ซูมออกให้เห็นทุกเหตุการณ์ตามตัวกรอง">ทั้งหมด</button>
+    <!-- RIGHT MAIN AREA: Top (Map+Trend | Featured+Donut) + Bottom Full-Span Timeline -->
+    <div class="bento-main">
+      <div class="bento-top-pair">
+        <!-- MIDDLE COLUMN: Interactive Map + Capsule Daily Trend -->
+        <div class="bento-col bento-mid">
+          <section class="bento-card b-map" id="mapCard">
+            <div class="bc-head bc-map-head">
+              <div><h3>แผนที่จุดศูนย์กลางแผ่นดินไหว</h3><p class="hint">คลิกจุดเพื่อดูรายละเอียด วงรัศมี 100/300 กม. และระยะถึงนิคมฯ กนอ.</p></div>
+              <div class="scope-bar" id="scopeBar" aria-label="ขอบเขตข้อมูลที่กำลังแสดง"></div>
             </div>
-            <div class="map-seg" id="baseSwitch" role="group" aria-label="เลือกพื้นหลังแผนที่">
-              <button type="button" data-base="voyager" title="แผนที่ละเอียด (Esri World Topo)">ละเอียด</button>
-              <button type="button" data-base="clean" title="แผนที่เรียบ (Esri Light Gray)">เรียบ</button>
-              <button type="button" data-base="sat" title="ภาพถ่ายดาวเทียม (Esri Imagery)">ดาวเทียม</button>
+            <div class="map-wrap">
+              <div id="map" role="region" aria-label="แผนที่จุดศูนย์กลางแผ่นดินไหว"></div>
+              <div class="map-tools" aria-label="ควบคุมมุมมองและพื้นหลังแผนที่">
+                <div class="map-seg" id="viewBtns" role="group" aria-label="มุมมองแผนที่">
+                  <button type="button" id="btnFocusTH" title="ซูมกลับมาที่ประเทศไทยและพื้นที่ใกล้เคียง">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>โฟกัสไทย
+                  </button>
+                  <button type="button" id="btnFitAll" title="ซูมออกให้เห็นทุกเหตุการณ์ตามตัวกรอง">ทั้งหมด</button>
+                </div>
+                <div class="map-seg" id="baseSwitch" role="group" aria-label="เลือกพื้นหลังแผนที่">
+                  <button type="button" data-base="voyager" title="แผนที่ละเอียด (Esri World Topo)">ละเอียด</button>
+                  <button type="button" data-base="clean" title="แผนที่เรียบ (Esri Light Gray)">เรียบ</button>
+                  <button type="button" data-base="sat" title="ภาพถ่ายดาวเทียม (Esri Imagery)">ดาวเทียม</button>
+                </div>
+              </div>
+              <div class="map-legend" id="legend"></div>
             </div>
-          </div>
-          <div class="map-legend" id="legend"></div>
-        </div>
-      </section>
+          </section>
 
-      <section class="bento-card b-trend" id="trendSec">
-        <div class="trend-head">
-          <div><h3 id="trendTitle">จำนวนเหตุการณ์รายวัน</h3><p class="hint" id="trendHint">&nbsp;</p></div>
-          <div class="trend-total" id="trendTotal"></div>
+          <section class="bento-card b-trend" id="trendSec">
+            <div class="trend-head">
+              <div><h3 id="trendTitle">จำนวนเหตุการณ์รายวัน</h3><p class="hint" id="trendHint">&nbsp;</p></div>
+              <div class="trend-total" id="trendTotal"></div>
+            </div>
+            <div class="chart-box" id="trBox">
+              <svg id="trend" width="100%" height="230" role="img" aria-label="แผนภูมิแท่งจำนวนเหตุการณ์แผ่นดินไหวตามช่วงเวลา"></svg>
+              <div class="tip" id="tip2"></div>
+            </div>
+          </section>
         </div>
-        <div class="chart-box" id="trBox">
-          <svg id="trend" width="100%" height="230" role="img" aria-label="แผนภูมิแท่งจำนวนเหตุการณ์แผ่นดินไหวตามช่วงเวลา"></svg>
-          <div class="tip" id="tip2"></div>
-        </div>
-      </section>
-    </div>
 
-    <!-- RIGHT COLUMN: Selected Event + Donut Breakdown -->
-    <div class="bento-col bento-right">
-      <div class="featured" id="featured"></div>
+        <!-- RIGHT COLUMN: Selected Event + Donut Breakdown -->
+        <div class="bento-col bento-right">
+          <div class="featured" id="featured"></div>
 
-      <section class="bento-card b-donut">
-        <div class="bars-head">
-          <div>
-            <h3>สัดส่วนช่วงขนาด</h3>
-            <p class="hint" id="barsHint">คลิกช่วงเพื่อกรองเฉพาะขนาดนั้น</p>
-          </div>
-          <button type="button" class="bar-clear" id="barClear" hidden>แสดงทุกช่วง</button>
+          <section class="bento-card b-donut">
+            <div class="bars-head">
+              <div>
+                <h3>สัดส่วนช่วงขนาด</h3>
+                <p class="hint" id="barsHint">คลิกช่วงเพื่อกรองเฉพาะขนาดนั้น</p>
+              </div>
+              <button type="button" class="bar-clear" id="barClear" hidden>แสดงทุกช่วง</button>
+            </div>
+            <div class="donut-wrap" id="donutBox"></div>
+            <div class="bars" id="bars"></div>
+          </section>
         </div>
-        <div class="donut-wrap" id="donutBox"></div>
-        <div class="bars" id="bars"></div>
+      </div>
+
+      <section class="bento-card b-timeline">
+        <div class="bc-head">
+          <div><h3>ลำดับเวลาและแนวโน้มขนาด</h3><p class="hint">เส้นแนวโน้มขนาดแผ่นดินไหวตามเวลา คลิกจุดเพื่อโฟกัสบนแผนที่</p></div>
+        </div>
+        <div class="chart-box" id="tlBox">
+          <svg id="timeline" width="100%" height="205" role="img" aria-label="แผนภูมิลำดับเวลาของเหตุการณ์แผ่นดินไหว"></svg>
+          <div class="tip" id="tip"></div>
+        </div>
       </section>
     </div>
   </main>
 
   <section class="bento-bottom">
-    <section class="bento-card b-timeline">
-      <div class="bc-head">
-        <div><h3>ลำดับเวลาและแนวโน้มขนาด</h3><p class="hint">เส้นแนวโน้มขนาดแผ่นดินไหวตามเวลา คลิกจุดเพื่อโฟกัสบนแผนที่</p></div>
-      </div>
-      <div class="chart-box" id="tlBox">
-        <svg id="timeline" width="100%" height="210" role="img" aria-label="แผนภูมิลำดับเวลาของเหตุการณ์แผ่นดินไหว"></svg>
-        <div class="tip" id="tip"></div>
-      </div>
-    </section>
-
     <section class="bento-card b-table" id="listSec">
       <div class="table-head">
         <div><h3>รายการเหตุการณ์ทั้งหมด</h3><p class="hint">คลิกหัวตารางเพื่อเรียงลำดับ คลิกแถวเพื่อดูบนแผนที่</p></div>
