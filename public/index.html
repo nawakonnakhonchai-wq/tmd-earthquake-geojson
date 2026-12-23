@@ -1157,6 +1157,10 @@ body {
 /* Middle Map Card */
 .b-map { padding: 16px 18px 18px; }
 .bc-map-head { margin-bottom: 12px; align-items: center; }
+.mc-right { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+.b-map .scope-pill { height: 30px; padding: 0 11px; font-size: 12px; }
+.b-map .layer-toggles { margin-left: 0; gap: 6px; }
+.b-map .lt-pill { height: 30px; padding: 0 10px; border-radius: 999px; font-size: 12px; }
 .b-map .map-wrap {
   position: relative; order: 0; margin: 0; height: 470px; border-radius: 16px;
   border: 1px solid var(--border); box-shadow: none; overflow: hidden;
@@ -1354,7 +1358,6 @@ body {
         <button class="clear" id="qClear" type="button" aria-label="ล้างคำค้น">✕</button>
       </div>
       <div class="chips" id="chips"></div>
-      <div class="layer-toggles" id="layerToggles"></div>
     </div>
   </section>
 
@@ -1429,7 +1432,10 @@ body {
           <section class="bento-card b-map" id="mapCard">
             <div class="bc-head bc-map-head">
               <div><h3>แผนที่จุดศูนย์กลางแผ่นดินไหว</h3><p class="hint">คลิกจุดเพื่อดูรายละเอียด วงรัศมี 100/300 กม. และระยะถึงนิคมฯ กนอ.</p></div>
-              <div class="scope-bar" id="scopeBar" aria-label="ขอบเขตข้อมูลที่กำลังแสดง"></div>
+              <div class="mc-right">
+                <div class="scope-bar" id="scopeBar" aria-label="จำนวนเหตุการณ์ที่แสดง"></div>
+                <div class="layer-toggles" id="layerToggles"></div>
+              </div>
             </div>
             <div class="map-wrap">
               <div id="map" role="region" aria-label="แผนที่จุดศูนย์กลางแผ่นดินไหว"></div>
@@ -1877,24 +1883,9 @@ body {
   function renderScope(rows) {
     const box = document.getElementById("scopeBar");
     if (!box) return;
-    const pills = [];
-    let hasCustom = false;
-    Object.entries(FILTERS).forEach(([k, f]) => {
-      const cur = f.opts.find(o => o[0] === state[k]) || f.opts[0];
-      const act = state[k] !== f.def;
-      if (act) hasCustom = true;
-      pills.push(`<span class="scope-pill${act ? " accent" : ""}">${f.label}: <b>${cur[1]}</b></span>`);
-    });
-    if (state.magClass !== null) {
-      hasCustom = true;
-      const c = MAG_TIERS[state.magClass];
-      pills.push(`<span class="scope-pill accent">ช่วงขนาด: <b>${c.label} (${c.level})</b></span>`);
-    }
-    if (state.q.trim()) {
-      hasCustom = true;
-      pills.push(`<span class="scope-pill accent">ค้นหา: <b>"${esc(state.q.trim())}"</b></span>`);
-    }
-    pills.push(`<span class="scope-pill"><b>${rows.length.toLocaleString("th-TH")}</b> เหตุการณ์</span>`);
+    let hasCustom = state.magClass !== null || !!state.q.trim();
+    Object.entries(FILTERS).forEach(([k, f]) => { if (state[k] !== f.def) hasCustom = true; });
+    const pills = [`<span class="scope-pill accent"><b>${rows.length.toLocaleString("th-TH")}</b> เหตุการณ์</span>`];
     if (hasCustom) pills.push(`<button type="button" class="bar-clear" id="scopeReset">ล้างตัวกรอง</button>`);
     box.innerHTML = pills.join("");
     const rb = document.getElementById("scopeReset");
